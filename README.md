@@ -3,6 +3,9 @@
 An open-source remake of **Diggles: The Myth of Fenris** (2001) that runs in your browser, on a computer or a phone.
 It needs your own copy of the game: the container converts your installer and serves the game to you.
 
+<p align="center"><img src="https://pub-d5c06a60f8ee4c5ba63e01a1b2a4656c.r2.dev/diggles-desktop-jan.webp?v=7294f60a" width="760" alt="In a browser on a computer: a colony's camp in a big cave underground, its tent, banners and fire under the cave's beams, the workshops beside it, a gnome selected with its health, needs and skills"></p>
+<p align="center"><img src="https://pub-d5c06a60f8ee4c5ba63e01a1b2a4656c.r2.dev/diggles-upright-jan.webp?v=c6bd8ba9" width="250" alt="A phone held upright: the colony's mushroom farm in its cave"> <img src="https://pub-d5c06a60f8ee4c5ba63e01a1b2a4656c.r2.dev/diggles-sideways-jan.webp?v=0f9ecf5b" width="460" alt="A phone held sideways: ladders between the colony's caves, the farms above and the jungle's creatures below"></p>
+
 ## Features
 
 - The whole campaign: the Introduction, the jungle, the metal, crystal and lava worlds, and the ending, with the
