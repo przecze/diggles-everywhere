@@ -1,0 +1,8 @@
+node_modules/
+packages/client/dist/
+.saves/
+rooms/
+game-assets/
+__pycache__/
+installers/*
+!installers/README.txt

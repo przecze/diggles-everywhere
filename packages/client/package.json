@@ -1,0 +1,17 @@
+{
+  "name": "@app/client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 8080 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@app/kit": "*",
+    "@app/game": "*",
+    "@app/server": "*"
+  },
+  "devDependencies": {
+    "vite": "7.3.7"
+  }
+}

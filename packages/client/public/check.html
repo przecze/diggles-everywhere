@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- What this browser can do for the game (2026-10-27, on the PS5: "will full screen work, will music work"):
+     one page, no game code, old-browser JavaScript, so it runs where the game itself may not. It shows the answers in
+     big type and sends them to the server (feedback/telemetry.jsonl, client "check"). Open /check.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Browser check</title>
+<link rel="stylesheet" href="/check.css">
+</head>
+<body>
+<h1>What this browser can do for the game</h1>
+<table id="t"></table>
+<div>
+  <button id="beep">Play a beep</button>
+  <button id="music">Play the music</button>
+  <button id="full">Full screen</button>
+  <button id="game">Open the game</button>
+</div>
+<div id="log"></div>
+<script src="/check.js"></script>
+</body>
+</html>

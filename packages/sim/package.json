@@ -1,0 +1,10 @@
+{
+  "name": "@app/sim",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@app/kit": "*",
+    "@app/game": "*",
+    "@app/server": "*"
+  }
+}

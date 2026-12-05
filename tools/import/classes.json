@@ -1,0 +1,3020 @@
+{
+ "Dummy_Urw_wasserfall_a": {
+  "model": "urw_wasserfall_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_g": {
+  "model": "holzwand_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_i": {
+  "model": "holzwand_i.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_hm_c": {
+  "model": "moos_hm_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uh_g": {
+  "model": "moos_uh_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_a": {
+  "model": "moos_uv_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_g": {
+  "model": "moos_uv_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_h": {
+  "model": "moos_uv_h.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Obw_rasen_001": {
+  "model": "Multi_Obw_rasen_001.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Obw_rasen_002": {
+  "model": "Multi_Obw_rasen_002.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Obw_rasen_003": {
+  "model": "Multi_Obw_rasen_003.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_baum_a": {
+  "model": "obw_baum_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_baum_b": {
+  "model": "obw_baum_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_baum_d": {
+  "model": "obw_baum_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_berg_a": {
+  "model": "obw_berg_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_rasen_h": {
+  "model": "obw_rasen_h.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_rasen_r": {
+  "model": "obw_rasen_r.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_rasen_u": {
+  "model": "obw_rasen_u.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_rasen_w": {
+  "model": "obw_rasen_w.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_rasen_x": {
+  "model": "obw_rasen_x.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_rasen_y": {
+  "model": "obw_rasen_y.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pickerpilz_a": {
+  "model": "pickerpilz_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_03_a": {
+  "model": "pilze_03_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_04_a": {
+  "model": "pilze_04_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_04_b": {
+  "model": "pilze_04_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_05_a": {
+  "model": "pilze_05_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_05_c": {
+  "model": "pilze_05_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_T_traeger_a": {
+  "model": "t_traeger_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Tomblume": {
+  "model": "tomblume.glb",
+  "clip": "standard"
+ },
+ "Dummy_Tomblume_b": {
+  "model": "tomblume_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wiese_oval": {
+  "model": "wiese_oval_a.glb",
+  "clip": "standard"
+ },
+ "Grillpilz": {
+  "model": "grillpilz.glb",
+  "clip": "standard"
+ },
+ "Stein": {
+  "model": "stein_01.glb",
+  "clip": "standard"
+ },
+ "Zwerg": {
+  "model": "mann.glb",
+  "clip": "stand_anim_a"
+ },
+ "Pilz": {
+  "model": "pilz.glb",
+  "clip": "standard"
+ },
+ "Pilzhut": {
+  "model": "pilzhut.glb",
+  "clip": "standard"
+ },
+ "Pilzstamm": {
+  "model": "pilzstamm.glb",
+  "clip": "standard"
+ },
+ "Feuerstelle": {
+  "model": "feuerstelle.glb",
+  "clip": "brennt"
+ },
+ "Zelt": {
+  "model": "zelt_a.glb",
+  "clip": "standard"
+ },
+ "Hauklotz": {
+  "model": "hauklotz.glb",
+  "clip": "standard"
+ },
+ "Steinmetz": {
+  "model": "steinmetz.glb",
+  "clip": "standard"
+ },
+ "Schreinerei": {
+  "model": "schreinerei.glb",
+  "clip": "standard"
+ },
+ "Bar": {
+  "model": "bar.glb",
+  "clip": "standard"
+ },
+ "Brauerei": {
+  "model": "brauerei.glb",
+  "clip": "standard"
+ },
+ "Laufrad": {
+  "model": "laufrad.glb",
+  "clip": "standard"
+ },
+ "Bier": {
+  "model": "bier.glb",
+  "clip": "standard"
+ },
+ "Kleiner_Heiltrank": {
+  "model": "heiltrank_klein.glb",
+  "clip": "standard"
+ },
+ "Lager": {
+  "model": "lager.glb",
+  "clip": "standard"
+ },
+ "Farm": {
+  "model": "farm.glb",
+  "clip": "standard"
+ },
+ "Grenzstein": {
+  "model": "grenzstein.glb",
+  "clip": "standard"
+ },
+ "Leiter": {
+  "model": "leiter.glb",
+  "clip": "standard"
+ },
+ "Holzkiepe": {
+  "model": "holzkiepe.glb",
+  "clip": "standard"
+ },
+ "Grillhamster": {
+  "model": "grillhamster.glb",
+  "clip": "standard"
+ },
+ "Hand_Gottes": {
+  "model": "odinshand.glb",
+  "clip": "stand"
+ },
+ "Lichtschwert": {
+  "model": "lichtschwert.glb",
+  "clip": "standard"
+ },
+ "Taucherglocke": {
+  "model": "taucherglocke_a.glb",
+  "clip": "standard"
+ },
+ "Spitzhacke": {
+  "model": "spitzhacke.glb",
+  "clip": "standard"
+ },
+ "Hamster": {
+  "model": "hamster.glb",
+  "clip": "standard"
+ },
+ "Reithamster": {
+  "model": "hamster.glb",
+  "clip": "standard"
+ },
+ "Raupe": {
+  "model": "raupe01.glb",
+  "clip": "standard"
+ },
+ "Steinschleuder": {
+  "model": "steinschleuder.glb",
+  "clip": "standard"
+ },
+ "Keule": {
+  "model": "keule.glb",
+  "clip": "standard"
+ },
+ "Lanze_1": {
+  "model": "lanze_01.glb",
+  "clip": "standard"
+ },
+ "Lanze_2": {
+  "model": "lanze_02.glb",
+  "clip": "standard"
+ },
+ "Dolch_1": {
+  "model": "dolch_01.glb",
+  "clip": "standard"
+ },
+ "Trollschild_1": {
+  "model": "trollschild_01.glb",
+  "clip": "standard"
+ },
+ "Trollschild_2": {
+  "model": "trollschild_02.glb",
+  "clip": "standard"
+ },
+ "Trollschild_3": {
+  "model": "trollschild_03.glb",
+  "clip": "standard"
+ },
+ "Troll": {
+  "model": "troll.glb",
+  "clip": "stehen_warten_a"
+ },
+ "Kiste": {
+  "model": "kiste.glb",
+  "clip": "standard"
+ },
+ "Grabstein": {
+  "model": "grabstein.glb",
+  "clip": "standard"
+ },
+ "Zipfelmuetze": {
+  "model": "muetze_a.glb",
+  "clip": "standard"
+ },
+ "Ring_Der_Luft": {
+  "model": "luftring.glb",
+  "clip": "drehen"
+ },
+ "Ring_Des_Feuers": {
+  "model": "feuerring.glb",
+  "clip": "drehen"
+ },
+ "Ring_Der_Magie": {
+  "model": "magiering.glb",
+  "clip": "drehen"
+ },
+ "Ring_Der_Erde": {
+  "model": "erdring.glb",
+  "clip": "drehen"
+ },
+ "Schwefelwuker": {
+  "model": "wuker.glb",
+  "clip": "stand_atmen_a"
+ },
+ "Alienpflanze": {
+  "model": "alienpflanze.glb",
+  "clip": "standard"
+ },
+ "Fresspflanze": {
+  "model": "fresspflanze.glb",
+  "clip": "standard"
+ },
+ "Tuer_metall": {
+  "model": "metalltuer_b.glb",
+  "clip": "zu"
+ },
+ "Schalter_knopf_metall": {
+  "model": "met_schalter_a.glb",
+  "clip": "standard"
+ },
+ "Wuker": {
+  "model": "wuker.glb",
+  "clip": "stand_atmen_a"
+ },
+ "Karte": {
+  "model": "schriftrolle.glb",
+  "clip": "standard"
+ },
+ "Kris_LightSrc_b": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Lava_LightSrc_g": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Lava_LightSrc_g1": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Lava_LightSrc_g2": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Lava_LightSrc_red1": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Misc_LightSrc_a": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Misc_LightSrc_b": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Misc_LightSrc_c": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Misc_LightSrc_d": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Misc_LightSrc_e": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Misc_LightSrc_f": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Swf_LightSrc_j1": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Urw_LightSrc_a": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Urw_LightSrc_b": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Urw_LightSrc_d": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Urw_LightSrc_d1": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Urw_LightSrc_f": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Urw_LightSrc_m": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Urw_LightSrc_q": {
+  "model": "lscr_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Abschluss_kaserne_uv_3": {
+  "model": "Multi_Abschluss_kaserne_uv_3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Abschluss_kaserne_uv_5": {
+  "model": "Multi_Abschluss_kaserne_uv_5.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Abschluss_verlies_3": {
+  "model": "Multi_Abschluss_verlies_3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Abschluss_verlies_4": {
+  "model": "Multi_Abschluss_verlies_4.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Abschluss_verlies_uv_3": {
+  "model": "Multi_Abschluss_verlies_uv_3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Abschluss_verlies_uv_4": {
+  "model": "Multi_Abschluss_verlies_uv_4.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Abschluss_verlies_uv_5": {
+  "model": "Multi_Abschluss_verlies_uv_5.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Abschluss_verliess_b_3": {
+  "model": "Multi_Abschluss_verliess_b_3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Abschuss_verlies_5": {
+  "model": "Multi_Abschuss_verlies_5.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Balken_a_v_2": {
+  "model": "Multi_Balken_a_v_2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Balken_a_v_3": {
+  "model": "Multi_Balken_a_v_3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Balken_e_hor_3": {
+  "model": "Multi_Balken_e_hor_3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Balken_e_vert_2": {
+  "model": "Multi_Balken_e_vert_2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Balken_verlies_5": {
+  "model": "Multi_Balken_verlies_5.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_kaserne_2x1": {
+  "model": "Multi_Boden_kaserne_2x1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_kaserne_2x2": {
+  "model": "Multi_Boden_kaserne_2x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_kaserne_3x2": {
+  "model": "Multi_Boden_kaserne_3x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_1x2": {
+  "model": "Multi_Boden_verlies_1x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_2x1": {
+  "model": "Multi_Boden_verlies_2x1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_2x2": {
+  "model": "Multi_Boden_verlies_2x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_2x3": {
+  "model": "Multi_Boden_verlies_2x3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_3x1": {
+  "model": "Multi_Boden_verlies_3x1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_3x2": {
+  "model": "Multi_Boden_verlies_3x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_3x3": {
+  "model": "Multi_Boden_verlies_3x3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_abschluss_l_1x2": {
+  "model": "Multi_Boden_verlies_abschluss_l_1x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_abschluss_l_1x3": {
+  "model": "Multi_Boden_verlies_abschluss_l_1x3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_verlies_abschluss_r_1x2": {
+  "model": "Multi_Boden_verlies_abschluss_r_1x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_wohn_a_1x2": {
+  "model": "Multi_Boden_wohn_a_1x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_wohn_a_3x2": {
+  "model": "Multi_Boden_wohn_a_3x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Boden_wohn_a_3x3": {
+  "model": "Multi_Boden_wohn_a_3x3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Einsiedlerwohnung": {
+  "model": "Multi_Einsiedlerwohnung.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Felsseule_uv_001": {
+  "model": "Multi_Felsseule_uv_001.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzgeruest_001": {
+  "model": "Multi_Holzgeruest_001.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzgeruest_002": {
+  "model": "Multi_Holzgeruest_002.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzstuetze_a": {
+  "model": "Multi_Holzstuetze_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzstuetze_b": {
+  "model": "Multi_Holzstuetze_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzstuetze_c": {
+  "model": "Multi_Holzstuetze_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzstuetze_d": {
+  "model": "Multi_Holzstuetze_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzstuetze_e": {
+  "model": "Multi_Holzstuetze_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzstuetze_f": {
+  "model": "Multi_Holzstuetze_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzstuetze_g": {
+  "model": "Multi_Holzstuetze_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzstuetze_h": {
+  "model": "Multi_Holzstuetze_h.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Holzstuetze_i": {
+  "model": "Multi_Holzstuetze_i.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Metalltorwohnung": {
+  "model": "Multi_Metalltorwohnung.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_001": {
+  "model": "Multi_Moos_Mix_uh_001.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_002": {
+  "model": "Multi_Moos_Mix_uh_002.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_003": {
+  "model": "Multi_Moos_Mix_uh_003.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_007": {
+  "model": "Multi_Moos_Mix_uh_007.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_008": {
+  "model": "Multi_Moos_Mix_uh_008.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_009": {
+  "model": "Multi_Moos_Mix_uh_009.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_012": {
+  "model": "Multi_Moos_Mix_uh_012.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_013": {
+  "model": "Multi_Moos_Mix_uh_013.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_014": {
+  "model": "Multi_Moos_Mix_uh_014.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_1": {
+  "model": "Multi_Moos_Mix_uh_1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_10": {
+  "model": "Multi_Moos_Mix_uh_10.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_11": {
+  "model": "Multi_Moos_Mix_uh_11.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_2": {
+  "model": "Multi_Moos_Mix_uh_2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_3": {
+  "model": "Multi_Moos_Mix_uh_3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_4": {
+  "model": "Multi_Moos_Mix_uh_4.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_5": {
+  "model": "Multi_Moos_Mix_uh_5.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uh_6": {
+  "model": "Multi_Moos_Mix_uh_6.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_um_1": {
+  "model": "Multi_Moos_Mix_um_1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_um_10": {
+  "model": "Multi_Moos_Mix_um_10.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_um_11": {
+  "model": "Multi_Moos_Mix_um_11.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_um_4": {
+  "model": "Multi_Moos_Mix_um_4.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_um_5": {
+  "model": "Multi_Moos_Mix_um_5.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_um_6": {
+  "model": "Multi_Moos_Mix_um_6.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_um_8": {
+  "model": "Multi_Moos_Mix_um_8.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_002": {
+  "model": "Multi_Moos_Mix_uv_002.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_010": {
+  "model": "Multi_Moos_Mix_uv_010.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_1": {
+  "model": "Multi_Moos_Mix_uv_1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_10": {
+  "model": "Multi_Moos_Mix_uv_10.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_11": {
+  "model": "Multi_Moos_Mix_uv_11.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_12": {
+  "model": "Multi_Moos_Mix_uv_12.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_13": {
+  "model": "Multi_Moos_Mix_uv_13.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_14": {
+  "model": "Multi_Moos_Mix_uv_14.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_15": {
+  "model": "Multi_Moos_Mix_uv_15.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_16": {
+  "model": "Multi_Moos_Mix_uv_16.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_17": {
+  "model": "Multi_Moos_Mix_uv_17.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_18": {
+  "model": "Multi_Moos_Mix_uv_18.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_19": {
+  "model": "Multi_Moos_Mix_uv_19.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_30": {
+  "model": "Multi_Moos_Mix_uv_30.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_31": {
+  "model": "Multi_Moos_Mix_uv_31.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_4": {
+  "model": "Multi_Moos_Mix_uv_4.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_7": {
+  "model": "Multi_Moos_Mix_uv_7.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_8": {
+  "model": "Multi_Moos_Mix_uv_8.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_Mix_uv_9": {
+  "model": "Multi_Moos_Mix_uv_9.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_feen": {
+  "model": "Multi_Moos_feen.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_mix_uh_50": {
+  "model": "Multi_Moos_mix_uh_50.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_mix_uh_7": {
+  "model": "Multi_Moos_mix_uh_7.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_mix_uv_001": {
+  "model": "Multi_Moos_mix_uv_001.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_mix_uv_50": {
+  "model": "Multi_Moos_mix_uv_50.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moos_mix_uv_52": {
+  "model": "Multi_Moos_mix_uv_52.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Moosstange": {
+  "model": "Multi_Moosstange.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Seule_001": {
+  "model": "Multi_Seule_001.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Seule_verlies_a": {
+  "model": "Multi_Seule_verlies_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Swf_gng_m_05": {
+  "model": "Multi_Swf_gng_m_05.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Troll_balken_2": {
+  "model": "Multi_Troll_balken_2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Troll_balken_3": {
+  "model": "Multi_Troll_balken_3.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Troll_balken_4": {
+  "model": "Multi_Troll_balken_4.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Troll_seule_se": {
+  "model": "Multi_Troll_seule_se.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Verlies_a": {
+  "model": "Multi_Verlies_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Verlies_b": {
+  "model": "Multi_Verlies_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Verlies_c": {
+  "model": "Multi_Verlies_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Verlies_d": {
+  "model": "Multi_Verlies_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Voodoo_Seule_m_1": {
+  "model": "Multi_Voodoo_Seule_m_1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Voodoo_Seule_v_1": {
+  "model": "Multi_Voodoo_Seule_v_1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Voodoo_Seule_v_1b": {
+  "model": "Multi_Voodoo_Seule_v_1b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_kaserne_1x2_1": {
+  "model": "Multi_Wand_kaserne_1x2_1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_kaserne_1x3_1": {
+  "model": "Multi_Wand_kaserne_1x3_1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_kaserne_2x1_1": {
+  "model": "Multi_Wand_kaserne_2x1_1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_kaserne_3x1_1": {
+  "model": "Multi_Wand_kaserne_3x1_1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_kaserne_s_4": {
+  "model": "Multi_Wand_kaserne_s_4.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_kaserne_s_5": {
+  "model": "Multi_Wand_kaserne_s_5.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_kaserne_so_2": {
+  "model": "Multi_Wand_kaserne_so_2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_kaserne_so_4": {
+  "model": "Multi_Wand_kaserne_so_4.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_verlies_001": {
+  "model": "Multi_Wand_verlies_001.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_verlies_002": {
+  "model": "Multi_Wand_verlies_002.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Wand_verlies_3x2": {
+  "model": "Multi_Wand_verlies_3x2.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_Zwergengerippe_mit_Hut": {
+  "model": "Multi_Zwergengerippe_mit_Hut.glb",
+  "clip": "standard"
+ },
+ "Dummy_Multi_urw_gng_uh_01": {
+  "model": "Multi_urw_gng_uh_01.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_1_a_a": {
+  "model": "urw_caves_1_a_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_1_a_b": {
+  "model": "urw_caves_1_a_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_1_b_a": {
+  "model": "urw_caves_1_b_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_1_b_b": {
+  "model": "urw_caves_1_b_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_1_c_a": {
+  "model": "urw_caves_1_c_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_1_c_b": {
+  "model": "urw_caves_1_c_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_2_a_a": {
+  "model": "urw_caves_2_a_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_2_a_b": {
+  "model": "urw_caves_2_a_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_2_a_c": {
+  "model": "urw_caves_2_a_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_2_b_a": {
+  "model": "urw_caves_2_b_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_2_b_b": {
+  "model": "urw_caves_2_b_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_2_b_c": {
+  "model": "urw_caves_2_b_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_2_c_a": {
+  "model": "urw_caves_2_c_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_2_c_b": {
+  "model": "urw_caves_2_c_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_2_c_c": {
+  "model": "urw_caves_2_c_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_3_a_a": {
+  "model": "urw_caves_3_a_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_3_a_b": {
+  "model": "urw_caves_3_a_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_3_a_c": {
+  "model": "urw_caves_3_a_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_3_b_a": {
+  "model": "urw_caves_3_b_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_3_b_b": {
+  "model": "urw_caves_3_b_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_3_b_c": {
+  "model": "urw_caves_3_b_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_3_c_a": {
+  "model": "urw_caves_3_c_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_3_c_b": {
+  "model": "urw_caves_3_c_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_3_c_c": {
+  "model": "urw_caves_3_c_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_4_a_a": {
+  "model": "urw_caves_4_a_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_4_a_b": {
+  "model": "urw_caves_4_a_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_4_b_a": {
+  "model": "urw_caves_4_b_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_4_b_b": {
+  "model": "urw_caves_4_b_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_4_c_a": {
+  "model": "urw_caves_4_c_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_caves_4_c_b": {
+  "model": "urw_caves_4_c_b.glb",
+  "clip": "standard"
+ },
+ "Metalltuer": {
+  "model": "metalltuer.glb",
+  "clip": "standard"
+ },
+ "Holztuer": {
+  "model": "holztuer.glb",
+  "clip": "standard"
+ },
+ "Dummy_Baumpilz_a": {
+  "model": "baumpilz_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Baumpilz_b": {
+  "model": "baumpilz_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Baumpilz_d": {
+  "model": "baumpilz_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Baumpilz_e": {
+  "model": "baumpilz_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Baumpilzbaum": {
+  "model": "baumpilzbaum.glb",
+  "clip": "standard"
+ },
+ "Dummy_Baumstumpf_moss_a": {
+  "model": "baumstumpf_moss_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Gras_03": {
+  "model": "gras_03_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Gras_04": {
+  "model": "gras_04_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Gras_05": {
+  "model": "gras_05_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Gras_06": {
+  "model": "gras_06_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Gras_07": {
+  "model": "gras_07_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Krokus": {
+  "model": "krokus_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Langwurzelpilz_a": {
+  "model": "langwurzelpilz_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Lesepilz_a": {
+  "model": "lesepilz_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Leuchtblume_boden": {
+  "model": "leuchtblume_boden.glb",
+  "clip": "standard"
+ },
+ "Dummy_Leuchtblume_root": {
+  "model": "leuchtblume_root.glb",
+  "clip": "standard"
+ },
+ "Dummy_Leuchtblume_wand": {
+  "model": "leuchtblume_wand.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_a": {
+  "model": "liane_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_b": {
+  "model": "liane_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_c": {
+  "model": "liane_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_d": {
+  "model": "liane_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_e": {
+  "model": "liane_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_f": {
+  "model": "liane_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_g": {
+  "model": "liane_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_h": {
+  "model": "liane_h.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_i": {
+  "model": "liane_i.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_j": {
+  "model": "liane_j.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_k": {
+  "model": "liane_k.glb",
+  "clip": "standard"
+ },
+ "Dummy_Liane_l": {
+  "model": "liane_l.glb",
+  "clip": "standard"
+ },
+ "Dummy_Lichtpunkt_a": {
+  "model": "lichtpunkt_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_hm_a": {
+  "model": "moos_hm_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_hm_b": {
+  "model": "moos_hm_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_hm_d": {
+  "model": "moos_hm_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_hm_e": {
+  "model": "moos_hm_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_oh_a": {
+  "model": "moos_oh_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_oh_d": {
+  "model": "moos_oh_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_oh_e": {
+  "model": "moos_oh_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_ov_a": {
+  "model": "moos_ov_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_ov_b": {
+  "model": "moos_ov_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_ov_c": {
+  "model": "moos_ov_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_ov_d": {
+  "model": "moos_ov_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_ov_e": {
+  "model": "moos_ov_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uh_a": {
+  "model": "moos_uh_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uh_b": {
+  "model": "moos_uh_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uh_c": {
+  "model": "moos_uh_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uh_d": {
+  "model": "moos_uh_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uh_e": {
+  "model": "moos_uh_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uh_f": {
+  "model": "moos_uh_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uh_h": {
+  "model": "moos_uh_h.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_a": {
+  "model": "moos_um_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_b": {
+  "model": "moos_um_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_c": {
+  "model": "moos_um_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_d": {
+  "model": "moos_um_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_e": {
+  "model": "moos_um_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_f": {
+  "model": "moos_um_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_g": {
+  "model": "moos_um_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_i": {
+  "model": "moos_um_i.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_j": {
+  "model": "moos_um_j.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_k": {
+  "model": "moos_um_k.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_l": {
+  "model": "moos_um_l.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_m": {
+  "model": "moos_um_m.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_n": {
+  "model": "moos_um_n.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_um_q": {
+  "model": "moos_um_q.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_b": {
+  "model": "moos_uv_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_c": {
+  "model": "moos_uv_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_d": {
+  "model": "moos_uv_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_e": {
+  "model": "moos_uv_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_m": {
+  "model": "moos_uv_m.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_n": {
+  "model": "moos_uv_n.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_o": {
+  "model": "moos_uv_o.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_p": {
+  "model": "moos_uv_p.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_q": {
+  "model": "moos_uv_q.glb",
+  "clip": "standard"
+ },
+ "Dummy_Moos_uv_r": {
+  "model": "moos_uv_r.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_00_a": {
+  "model": "pilze_00_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_00_b": {
+  "model": "pilze_00_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_00_c": {
+  "model": "pilze_00_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_00_d": {
+  "model": "pilze_00_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_01_a": {
+  "model": "pilze_01_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_01_b": {
+  "model": "pilze_01_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_01_c": {
+  "model": "pilze_01_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_02_a": {
+  "model": "pilze_02_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_02_b": {
+  "model": "pilze_02_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_02_c": {
+  "model": "pilze_02_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_03_b": {
+  "model": "pilze_03_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_03_c": {
+  "model": "pilze_03_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Pilze_04_c": {
+  "model": "pilze_04_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Riesenpfefferpilz_a": {
+  "model": "riesenpfefferpilz_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Riesenpfefferpilz_c": {
+  "model": "riesenpfefferpilz_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Riesenpilz_a": {
+  "model": "riesenpilz_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Schlabber_a": {
+  "model": "schlabber_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Schlabber_b": {
+  "model": "schlabber_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Schlabber_c": {
+  "model": "schlabber_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Schlabber_d": {
+  "model": "schlabber_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spargel_a": {
+  "model": "spargel_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spargel_b": {
+  "model": "spargel_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spargel_c": {
+  "model": "spargel_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spinweb_a": {
+  "model": "spinweb_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spinweb_b": {
+  "model": "spinweb_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spinweb_c": {
+  "model": "spinweb_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spinweb_d": {
+  "model": "spinweb_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spinweb_e": {
+  "model": "spinweb_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spinweb_f": {
+  "model": "spinweb_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spinweb_g": {
+  "model": "spinweb_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_a": {
+  "model": "stein_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_b": {
+  "model": "stein_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_c": {
+  "model": "stein_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_o_a": {
+  "model": "stein_o_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_o_b": {
+  "model": "stein_o_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_o_c": {
+  "model": "stein_o_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_u_a": {
+  "model": "stein_u_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_u_b": {
+  "model": "stein_u_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_u_c": {
+  "model": "stein_u_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_z_a": {
+  "model": "stein_z_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stein_z_b": {
+  "model": "stein_z_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wiese_rund": {
+  "model": "wiese_rund_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_00_a": {
+  "model": "wurzel_00_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_00_b": {
+  "model": "wurzel_00_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_01_a": {
+  "model": "wurzel_01_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_01_b": {
+  "model": "wurzel_01_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_02_a": {
+  "model": "wurzel_02_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_02_b": {
+  "model": "wurzel_02_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_03_a": {
+  "model": "wurzel_03_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_03_b": {
+  "model": "wurzel_03_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_04_a": {
+  "model": "wurzel_04_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_04_b": {
+  "model": "wurzel_04_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_05_a": {
+  "model": "wurzel_05_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wurzel_05_b": {
+  "model": "wurzel_05_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Zwergenhutpilz_b": {
+  "model": "zwergenhutpilz_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Zwergenhutpilz_d": {
+  "model": "zwergenhutpilz_d.glb",
+  "clip": "standard"
+ },
+ "Riesentor": {
+  "model": "riesentor.glb",
+  "clip": "standard"
+ },
+ "Fuchsschwanz": {
+  "model": "fuchsschwanz.glb",
+  "clip": "standard"
+ },
+ "Pilzbrot": {
+  "model": "pilzbrot.glb",
+  "clip": "standard"
+ },
+ "Schatzbuch": {
+  "model": "buch_blau.glb",
+  "clip": "standard"
+ },
+ "Dummy_Gewinnerbild": {
+  "model": "gewinnerbild.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_bas_aa": {
+  "model": "urw_bas_aa.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_bas_aaa": {
+  "model": "urw_bas_aaa.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_baumriese_a": {
+  "model": "urw_baumriese_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_baumriese_b": {
+  "model": "urw_baumriese_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_baumriese_c": {
+  "model": "urw_baumriese_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_baumstumpf_a": {
+  "model": "urw_baumstumpf_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_baumstumpf_b": {
+  "model": "urw_baumstumpf_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_baumstumpf_e": {
+  "model": "urw_baumstumpf_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_bergwand_a": {
+  "model": "urw_bergwand_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_riesenwurzel_a": {
+  "model": "urw_riesenwurzel_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_riesenwurzel_b": {
+  "model": "urw_riesenwurzel_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_riesenwurzel_c": {
+  "model": "urw_riesenwurzel_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_sumpf": {
+  "model": "urw_sumpf.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_wurzel_l": {
+  "model": "urw_wurzel_l.glb",
+  "clip": "standard"
+ },
+ "Dummy_Urw_xwing": {
+  "model": "urw_xwing.glb",
+  "clip": "standard"
+ },
+ "PfeilUndBogen": {
+  "model": "bogen.glb",
+  "clip": "standard"
+ },
+ "Plattmachfalle": {
+  "model": "plattmachfalle.glb",
+  "clip": "standard"
+ },
+ "SteinfalleMedusa": {
+  "model": "steinfallemedusa.glb",
+  "clip": "standard"
+ },
+ "Dummy_Hoehlenmalerei_a": {
+  "model": "hoehlenmalerei_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kernzenstaender_b": {
+  "model": "kernzenstaender_b.glb",
+  "clip": "standard"
+ },
+ "Misc_Light": {
+  "model": "fackel.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kette_a": {
+  "model": "kette_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kette_b": {
+  "model": "kette_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Swf_krst_um_a": {
+  "model": "swf_krst_um_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Titanic_rboot_a": {
+  "model": "titanic_rboot_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Titanic_rring": {
+  "model": "titanic_rring.glb",
+  "clip": "standard"
+ },
+ "Grosser_Heiltrank": {
+  "model": "heiltrank_gross.glb",
+  "clip": "standard"
+ },
+ "Heiltrank": {
+  "model": "heiltrank.glb",
+  "clip": "standard"
+ },
+ "Jungbrunnentrank": {
+  "model": "jungbrunnentrank.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_standarte_b": {
+  "model": "obw_standarte_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_zaun_b": {
+  "model": "obw_zaun_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_zaun_c": {
+  "model": "obw_zaun_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_zaun_e": {
+  "model": "obw_zaun_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_zielscheibe_b": {
+  "model": "obw_zielscheibe_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Strahlen_b": {
+  "model": "strahlen_b.glb",
+  "clip": "standard"
+ },
+ "Wachhaus": {
+  "model": "wachhaus.glb",
+  "clip": "standard"
+ },
+ "Ring_Des_Lebens": {
+  "model": "naturring.glb",
+  "clip": "drehen"
+ },
+ "Gold": {
+  "model": "gold.glb",
+  "clip": "standard"
+ },
+ "Golderz": {
+  "model": "golderz_01.glb",
+  "clip": "standard"
+ },
+ "Kohle": {
+  "model": "kohle_01.glb",
+  "clip": "standard"
+ },
+ "Eisenerz": {
+  "model": "eisenerz_01.glb",
+  "clip": "standard"
+ },
+ "Kristallerz": {
+  "model": "kristallerz_01.glb",
+  "clip": "standard"
+ },
+ "Eisen": {
+  "model": "eisen.glb",
+  "clip": "standard"
+ },
+ "Ring_Des_Wassers": {
+  "model": "wasserring.glb",
+  "clip": "drehen"
+ },
+ "Aufzug": {
+  "model": "aufzugantrieb.glb",
+  "clip": "standard"
+ },
+ "Dummy_Balken_a": {
+  "model": "balken_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Balken_b": {
+  "model": "balken_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Balken_c": {
+  "model": "balken_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Balken_d": {
+  "model": "balken_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Balken_e": {
+  "model": "balken_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Bespannung_a": {
+  "model": "bespannung_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Bespannung_b": {
+  "model": "bespannung_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Bierbecher": {
+  "model": "bierbecher.glb",
+  "clip": "standard"
+ },
+ "Dummy_Braten_a": {
+  "model": "braten_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Eimer_a": {
+  "model": "eimer_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Eimer_b": {
+  "model": "eimer_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Fahne_a": {
+  "model": "fahne_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Fahne_b": {
+  "model": "fahne_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Fahne_c": {
+  "model": "fahne_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Fahne_d": {
+  "model": "fahne_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Fahne_e": {
+  "model": "fahne_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Fahne_f": {
+  "model": "fahne_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Fahne_g": {
+  "model": "fahne_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Feuerkelch_a": {
+  "model": "feuerkelch_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Feuerkelch_b": {
+  "model": "feuerkelch_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Gitter_a": {
+  "model": "gitter_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Gitter_b": {
+  "model": "gitter_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Haengelicht": {
+  "model": "haengelicht.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzstange_a": {
+  "model": "holzstange_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzstange_b": {
+  "model": "holzstange_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzstuhl": {
+  "model": "holzstuhl.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzstuhl_a": {
+  "model": "holzstuhl_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holztisch": {
+  "model": "holztisch.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holztisch_a": {
+  "model": "holztisch_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holztisch_b": {
+  "model": "holztisch_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kaefig_b": {
+  "model": "kaefig_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kassentisch": {
+  "model": "kassentisch.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kram_a": {
+  "model": "kram_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kram_b": {
+  "model": "kram_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kram_c": {
+  "model": "kram_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kram_d": {
+  "model": "kram_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kram_i": {
+  "model": "kram_i.glb",
+  "clip": "standard"
+ },
+ "Dummy_Kram_k": {
+  "model": "kram_k.glb",
+  "clip": "standard"
+ },
+ "Dummy_Krug_a": {
+  "model": "krug_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Metallschild_a": {
+  "model": "metallschild_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Metawa_h": {
+  "model": "metawa_h.glb",
+  "clip": "standard"
+ },
+ "Dummy_Metawa_i": {
+  "model": "metawa_i.glb",
+  "clip": "standard"
+ },
+ "Dummy_Metawa_m": {
+  "model": "metawa_m.glb",
+  "clip": "standard"
+ },
+ "Dummy_Metawa_r": {
+  "model": "metawa_r.glb",
+  "clip": "standard"
+ },
+ "Dummy_Metawa_t": {
+  "model": "metawa_t.glb",
+  "clip": "standard"
+ },
+ "Dummy_Metawa_x": {
+  "model": "metawa_x.glb",
+  "clip": "standard"
+ },
+ "Dummy_Regal": {
+  "model": "regal.glb",
+  "clip": "standard"
+ },
+ "Dummy_Schrank_a": {
+  "model": "schrank_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Schrank_b": {
+  "model": "schrank_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Schrank_c": {
+  "model": "schrank_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_m_e": {
+  "model": "seule_m_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_m_f": {
+  "model": "seule_m_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_m_g": {
+  "model": "seule_m_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_o_a": {
+  "model": "seule_o_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_o_c": {
+  "model": "seule_o_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_o_e": {
+  "model": "seule_o_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_o_g": {
+  "model": "seule_o_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_u_a": {
+  "model": "seule_u_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_u_c": {
+  "model": "seule_u_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Seule_u_d": {
+  "model": "seule_u_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spielkarten_a": {
+  "model": "spielkarten_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Spielkarten_c": {
+  "model": "spielkarten_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stoff_a": {
+  "model": "stoff_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stoff_b": {
+  "model": "stoff_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stoff_c": {
+  "model": "stoff_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stoff_d": {
+  "model": "stoff_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Stoff_e": {
+  "model": "stoff_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Tischlicht": {
+  "model": "tischlicht.glb",
+  "clip": "standard"
+ },
+ "Dummy_Traeger_a": {
+  "model": "traeger_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Traeger_b": {
+  "model": "traeger_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Traeger_e": {
+  "model": "traeger_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Trollbett_a": {
+  "model": "trollbett_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Trollbett_b": {
+  "model": "trollbett_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Trollbett_c": {
+  "model": "trollbett_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Trophaee_a": {
+  "model": "trophaee_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Trophaee_c": {
+  "model": "trophaee_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Turm": {
+  "model": "turm.glb",
+  "clip": "standard"
+ },
+ "Dummy_Waffenregal": {
+  "model": "waffenregal.glb",
+  "clip": "standard"
+ },
+ "Dummy_Waffenstaender": {
+  "model": "waffenstaender.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wukervorleger": {
+  "model": "wukervorleger.glb",
+  "clip": "standard"
+ },
+ "Dummy_Zwergengerippe_b": {
+  "model": "zwergengerippe_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Zwergengerippe_c": {
+  "model": "zwergengerippe_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Abschluss_kaserne_a": {
+  "model": "abschluss_kaserne_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Abschluss_kaserne_b": {
+  "model": "abschluss_kaserne_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Abschluss_verlies_a": {
+  "model": "abschluss_verlies_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Abschluss_verlies_b": {
+  "model": "abschluss_verlies_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Abschluss_wohn_b": {
+  "model": "abschluss_wohn_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_e": {
+  "model": "boden_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_kaserne_a": {
+  "model": "boden_kaserne_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_kaserne_b": {
+  "model": "boden_kaserne_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_kaserne_d": {
+  "model": "boden_kaserne_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_stroh_a": {
+  "model": "boden_stroh_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_stroh_b": {
+  "model": "boden_stroh_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_tempel_c": {
+  "model": "boden_tempel_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_verlies_a": {
+  "model": "boden_verlies_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_verlies_c": {
+  "model": "boden_verlies_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_verlies_d": {
+  "model": "boden_verlies_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_verlies_e": {
+  "model": "boden_verlies_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_wohn_a": {
+  "model": "boden_wohn_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_wohn_c": {
+  "model": "boden_wohn_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Boden_wohn_d": {
+  "model": "boden_wohn_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Ecke_kaserne_a": {
+  "model": "ecke_kaserne_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Ecke_verlies_a": {
+  "model": "ecke_verlies_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Ecke_wohn_a": {
+  "model": "ecke_wohn_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_a": {
+  "model": "holzwand_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_b": {
+  "model": "holzwand_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_c": {
+  "model": "holzwand_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_d": {
+  "model": "holzwand_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_e": {
+  "model": "holzwand_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_f": {
+  "model": "holzwand_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_h": {
+  "model": "holzwand_h.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_j": {
+  "model": "holzwand_j.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_k": {
+  "model": "holzwand_k.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_l": {
+  "model": "holzwand_l.glb",
+  "clip": "standard"
+ },
+ "Dummy_Holzwand_m": {
+  "model": "holzwand_m.glb",
+  "clip": "standard"
+ },
+ "Dummy_Strohballen_a": {
+  "model": "strohballen_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Strohballen_b": {
+  "model": "strohballen_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Strohballen_c": {
+  "model": "strohballen_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_kaserne_a": {
+  "model": "wand_kaserne_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_kaserne_b": {
+  "model": "wand_kaserne_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_kaserne_f": {
+  "model": "wand_kaserne_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_kaserne_g": {
+  "model": "wand_kaserne_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_kaserne_h": {
+  "model": "wand_kaserne_h.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_kaserne_j": {
+  "model": "wand_kaserne_j.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_kaserne_k": {
+  "model": "wand_kaserne_k.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_kaserne_l": {
+  "model": "wand_kaserne_l.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_laub_cc": {
+  "model": "wand_laub_cc.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_s_kaserne_a": {
+  "model": "wand_s_kaserne_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_s_kaserne_b": {
+  "model": "wand_s_kaserne_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_s_kaserne_c": {
+  "model": "wand_s_kaserne_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_s_kaserne_d": {
+  "model": "wand_s_kaserne_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_s_verlies_c": {
+  "model": "wand_s_verlies_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_so_kaserne_a": {
+  "model": "wand_so_kaserne_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_so_verlies_a": {
+  "model": "wand_so_verlies_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_so_verlies_b": {
+  "model": "wand_so_verlies_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_so_wohn_j": {
+  "model": "wand_so_wohn_j.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_a": {
+  "model": "wand_verlies_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_b": {
+  "model": "wand_verlies_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_c": {
+  "model": "wand_verlies_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_d": {
+  "model": "wand_verlies_d.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_e": {
+  "model": "wand_verlies_e.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_f": {
+  "model": "wand_verlies_f.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_g": {
+  "model": "wand_verlies_g.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_j": {
+  "model": "wand_verlies_j.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_k": {
+  "model": "wand_verlies_k.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_l": {
+  "model": "wand_verlies_l.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_n": {
+  "model": "wand_verlies_n.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_p": {
+  "model": "wand_verlies_p.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_q": {
+  "model": "wand_verlies_q.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_r": {
+  "model": "wand_verlies_r.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_s": {
+  "model": "wand_verlies_s.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_t": {
+  "model": "wand_verlies_t.glb",
+  "clip": "standard"
+ },
+ "Dummy_Wand_verlies_u": {
+  "model": "wand_verlies_u.glb",
+  "clip": "standard"
+ },
+ "Schalter_hebel_holz_up": {
+  "model": "schalter_b.glb",
+  "clip": "rauf"
+ },
+ "Schalter_knopf_stein": {
+  "model": "schalter_a.glb",
+  "clip": "standard"
+ },
+ "Gefaengnis_gitter_a": {
+  "model": "gitter_a.glb",
+  "clip": "standard"
+ },
+ "Schatzkiste": {
+  "model": "goldkiste.glb",
+  "clip": "zu"
+ },
+ "Dampflore": {
+  "model": "dampflore.glb",
+  "clip": "standard"
+ },
+ "Lorenwaggon": {
+  "model": "anhaenger_b.glb",
+  "clip": "standard"
+ },
+ "Weichensignal_1": {
+  "model": "lore_schild_a.glb",
+  "clip": "standard"
+ },
+ "Weichensignal_2": {
+  "model": "lore_schild_b.glb",
+  "clip": "standard"
+ },
+ "Weichensignal_3": {
+  "model": "lore_schild_c.glb",
+  "clip": "standard"
+ },
+ "Weichensignal_4": {
+  "model": "lore_schild_d.glb",
+  "clip": "standard"
+ },
+ "Schalter_hebel_lore_1": {
+  "model": "lore_schalter_b.glb",
+  "clip": "standard"
+ },
+ "Schalter_hebel_lore_2": {
+  "model": "lore_schalter_c.glb",
+  "clip": "standard"
+ },
+ "Schalter_hebel_lore_3": {
+  "model": "lore_schalter_d.glb",
+  "clip": "standard"
+ },
+ "Schalter_hebel_lore_4": {
+  "model": "lore_schalter_e.glb",
+  "clip": "standard"
+ },
+ "Schalter_hebel_lore_power": {
+  "model": "lore_schalter_a.glb",
+  "clip": "standard"
+ },
+ "TitanicPumpe": {
+  "model": "titanic_pumpe.glb",
+  "clip": "standard"
+ },
+ "TitanicKolben": {
+  "model": "titanic_kolben.glb",
+  "clip": "standard"
+ },
+ "Tuer_kaserne": {
+  "model": "tuer_kaserne.glb",
+  "clip": "standard"
+ },
+ "Trolltuer": {
+  "model": "stopp_tuer.glb",
+  "clip": "standard"
+ },
+ "Schild": {
+  "model": "schild.glb",
+  "clip": "standard"
+ },
+ "Streitaxt": {
+  "model": "streitaxt.glb",
+  "clip": "standard"
+ },
+ "Axt_1": {
+  "model": "axt_01.glb",
+  "clip": "standard"
+ },
+ "Axt_2": {
+  "model": "axt_02.glb",
+  "clip": "standard"
+ },
+ "Axt_unq_1": {
+  "model": "axt_unq_01.glb",
+  "clip": "standard"
+ },
+ "Schwert_1": {
+  "model": "schwert_01.glb",
+  "clip": "standard"
+ },
+ "Schwert_2": {
+  "model": "schwert_02.glb",
+  "clip": "standard"
+ },
+ "Tischlerei": {
+  "model": "moebeltischlerei.glb",
+  "clip": "standard"
+ },
+ "Mittelalterschlafzimmer": {
+  "model": "mittel_schlaf.glb",
+  "clip": "standard"
+ },
+ "Mittelalterkueche": {
+  "model": "mittel_kueche.glb",
+  "clip": "standard"
+ },
+ "Mittelalterwohnzimmer": {
+  "model": "mittel_wohn.glb",
+  "clip": "standard"
+ },
+ "Mittelalterbad": {
+  "model": "mittel_bad.glb",
+  "clip": "standard"
+ },
+ "Raupensuppe": {
+  "model": "raupensuppe.glb",
+  "clip": "standard"
+ },
+ "Industrieschlafzimmer": {
+  "model": "indust_schlaf.glb",
+  "clip": "standard"
+ },
+ "Industriekueche": {
+  "model": "indust_kueche.glb",
+  "clip": "standard"
+ },
+ "Industriewohnzimmer": {
+  "model": "indust_wohn.glb",
+  "clip": "standard"
+ },
+ "Industriebad": {
+  "model": "indust_bad.glb",
+  "clip": "standard"
+ },
+ "Raupenschleimkuchen": {
+  "model": "raupenschleimkuchen.glb",
+  "clip": "standard"
+ },
+ "Schmelze": {
+  "model": "schmelze.glb",
+  "clip": "standard"
+ },
+ "Waffenschmiede": {
+  "model": "waffenschmiede.glb",
+  "clip": "standard"
+ },
+ "Schwert": {
+  "model": "schwert.glb",
+  "clip": "standard"
+ },
+ "Metallschild": {
+  "model": "metallschild.glb",
+  "clip": "standard"
+ },
+ "Dampfhammer": {
+  "model": "dampfhammer.glb",
+  "clip": "standard"
+ },
+ "Hochofen": {
+  "model": "hochofen.glb",
+  "clip": "standard"
+ },
+ "Dampfmaschine": {
+  "model": "dampfmaschine.glb",
+  "clip": "standard"
+ },
+ "Schmiede": {
+  "model": "schmiede.glb",
+  "clip": "standard"
+ },
+ "Saegewerk": {
+  "model": "saegewerk.glb",
+  "clip": "standard"
+ },
+ "Wasserrad": {
+  "model": "wasserrad.glb",
+  "clip": "standard"
+ },
+ "Grosse_Holzkiepe": {
+  "model": "big_holzkiepe.glb",
+  "clip": "standard"
+ },
+ "Kettensaege": {
+  "model": "kettensaege.glb",
+  "clip": "standard"
+ },
+ "Dojo": {
+  "model": "dojo.glb",
+  "clip": "standard"
+ },
+ "Schule": {
+  "model": "schule.glb",
+  "clip": "standard"
+ },
+ "Theater": {
+  "model": "theater.glb",
+  "clip": "standard"
+ },
+ "Bordell": {
+  "model": "bordell.glb",
+  "clip": "standard"
+ },
+ "Dreherei": {
+  "model": "dreherei.glb",
+  "clip": "standard"
+ },
+ "Presslufthammer": {
+  "model": "presslufthammer.glb",
+  "clip": "standard"
+ },
+ "Hoverboard": {
+  "model": "hover_board.glb",
+  "clip": "standard"
+ },
+ "Fitnessstudio": {
+  "model": "fitnessstudio.glb",
+  "clip": "standard"
+ },
+ "Bowlingbahn": {
+  "model": "bowlingbahn.glb",
+  "clip": "standard"
+ },
+ "Schild_1": {
+  "model": "schild_01.glb",
+  "clip": "standard"
+ },
+ "Schild_2": {
+  "model": "schild_02.glb",
+  "clip": "standard"
+ },
+ "Schild_unq_1": {
+  "model": "schild_unq_01.glb",
+  "clip": "standard"
+ },
+ "Schild_unq_2": {
+  "model": "schild_unq_02.glb",
+  "clip": "standard"
+ },
+ "Dolch_2": {
+  "model": "dolch_02.glb",
+  "clip": "standard"
+ },
+ "Schwert_3": {
+  "model": "schwert_03.glb",
+  "clip": "standard"
+ },
+ "Axt_3": {
+  "model": "axt_03.glb",
+  "clip": "standard"
+ },
+ "Axt_unq_2": {
+  "model": "axt_unq_02.glb",
+  "clip": "standard"
+ },
+ "Amulett_1": {
+  "model": "amulett_01.glb",
+  "clip": "standard"
+ },
+ "Krake": {
+  "model": "krake.glb",
+  "clip": "warten"
+ },
+ "Drache": {
+  "model": "drache.glb",
+  "clip": "liegen_schlafen"
+ },
+ "Drachenbaby": {
+  "model": "drache01.glb",
+  "clip": "sitzen_warten_a"
+ },
+ "Drachen_Ei": {
+  "model": "swf_ei.glb",
+  "clip": "standard"
+ },
+ "Dampfaufzug": {
+  "model": "dampfaufzugantrieb.glb",
+  "clip": "standard"
+ },
+ "Dampfaufzugkabine": {
+  "model": "dampfaufzugfahrkorb.glb",
+  "clip": "standard"
+ },
+ "Abfluss": {
+  "model": "gulli.glb",
+  "clip": "standard"
+ },
+ "Schleiferei": {
+  "model": "schleiferei.glb",
+  "clip": "standard"
+ },
+ "Kristallschmiede": {
+  "model": "kristallschmiede.glb",
+  "clip": "standard"
+ },
+ "Waffenfabrik": {
+  "model": "waffenfabrik.glb",
+  "clip": "standard"
+ },
+ "Reaktor": {
+  "model": "reaktor.glb",
+  "clip": "standard"
+ },
+ "Labor": {
+  "model": "labor.glb",
+  "clip": "standard"
+ },
+ "Krankenhaus": {
+  "model": "krankenhaus.glb",
+  "clip": "standard"
+ },
+ "Tempel": {
+  "model": "tempel.glb",
+  "clip": "standard"
+ },
+ "Disco": {
+  "model": "disco.glb",
+  "clip": "standard"
+ },
+ "Luxuskueche": {
+  "model": "golden_kueche.glb",
+  "clip": "standard"
+ },
+ "Luxuswohnzimmer": {
+  "model": "golden_wohn.glb",
+  "clip": "standard"
+ },
+ "Luxusschlafzimmer": {
+  "model": "golden_schlaf.glb",
+  "clip": "standard"
+ },
+ "Luxusbad": {
+  "model": "golden_bad.glb",
+  "clip": "standard"
+ },
+ "Kristallaufzug": {
+  "model": "kristallaufzug.glb",
+  "clip": "standard"
+ },
+ "Kristalltuer": {
+  "model": "kristalltuer.glb",
+  "clip": "standard"
+ },
+ "Kristall": {
+  "model": "kristall.glb",
+  "clip": "standard"
+ },
+ "Kristallstrahl": {
+  "model": "kristallstrahl.glb",
+  "clip": "standard"
+ },
+ "Buechse": {
+  "model": "buechse.glb",
+  "clip": "standard"
+ },
+ "Kristallschild": {
+  "model": "kristallschild.glb",
+  "clip": "standard"
+ },
+ "Gourmetsuppe": {
+  "model": "gourmetsuppe_fass.glb",
+  "clip": "standard"
+ },
+ "Hamstershake": {
+  "model": "hamstershake.glb",
+  "clip": "standard"
+ },
+ "Pilzschnaps": {
+  "model": "pilzschnaps.glb",
+  "clip": "standard"
+ },
+ "Unsichtbarkeitstrank": {
+  "model": "unsichtbarkeitstrank.glb",
+  "clip": "standard"
+ },
+ "Unverwundbarkeitstrank": {
+  "model": "unverwundbarkeitstrank.glb",
+  "clip": "standard"
+ },
+ "Liebestrank": {
+  "model": "liebestrank.glb",
+  "clip": "standard"
+ },
+ "Fruchtbarkeitstrank": {
+  "model": "fruchtbarkeitstrank.glb",
+  "clip": "standard"
+ },
+ "Spinne": {
+  "model": "spinne.glb",
+  "clip": "stehen_warten_b"
+ },
+ "Spinne_tot": {
+  "model": "spinne.glb",
+  "clip": "tot_a_stellen"
+ },
+ "Kristallbrut": {
+  "model": "brut.glb",
+  "clip": "warten_a"
+ },
+ "Riesenhamster": {
+  "model": "riesenhamster.glb",
+  "clip": "standanim"
+ },
+ "Lorelei": {
+  "model": "kris_lorelei_kris.glb",
+  "clip": "standard"
+ },
+ "Reflektor": {
+  "model": "kris_laser_c.glb",
+  "clip": "standard"
+ },
+ "Laseremitter": {
+  "model": "kris_laser_a.glb",
+  "clip": "standard"
+ },
+ "Lasercollector": {
+  "model": "kris_laser_b.glb",
+  "clip": "standard"
+ },
+ "Laserraetseltuer": {
+  "model": "kristalltuer.glb",
+  "clip": "standard"
+ },
+ "Tuer_kristall": {
+  "model": "kristalltuer.glb",
+  "clip": "standard"
+ },
+ "Lorelei_freez": {
+  "model": "lorelei_freez_a.glb",
+  "clip": "standard"
+ },
+ "Schwert_4": {
+  "model": "schwert_04.glb",
+  "clip": "standard"
+ },
+ "Axt_unq_3": {
+  "model": "axt_unq_03.glb",
+  "clip": "standard"
+ },
+ "Schild_3": {
+  "model": "schild_03.glb",
+  "clip": "standard"
+ },
+ "Amulett_2": {
+  "model": "amulett_02.glb",
+  "clip": "standard"
+ },
+ "Amulett_3": {
+  "model": "amulett_03.glb",
+  "clip": "standard"
+ },
+ "Lava_Hammer_Stein": {
+  "model": "lava_hammer_stein.glb",
+  "clip": "standard"
+ },
+ "ElfenFluegelA": {
+  "model": "riesenelfe_dummy2_a.glb",
+  "clip": "standard"
+ },
+ "ElfenFluegelB": {
+  "model": "riesenelfe_dummy2_b.glb",
+  "clip": "standard"
+ },
+ "ElfenFluegelC": {
+  "model": "riesenelfe_dummy2_c.glb",
+  "clip": "standard"
+ },
+ "ElfenFluegelD": {
+  "model": "riesenelfe_dummy2_d.glb",
+  "clip": "standard"
+ },
+ "Riesenelfe": {
+  "model": "riesenelfe.glb",
+  "clip": "standanim"
+ },
+ "Riesenelfe_Sequenz": {
+  "model": "riesenelfe.glb",
+  "clip": "standard"
+ },
+ "Odin_Walhalla": {
+  "model": "odin.glb",
+  "clip": "d_2170_einweg"
+ },
+ "Dimensionstor": {
+  "model": "dimensionstor.glb",
+  "clip": "standard"
+ },
+ "Fifi": {
+  "model": "fifi.glb",
+  "clip": "stand"
+ },
+ "Fifi_mit_Gleipnir": {
+  "model": "fifi.glb",
+  "clip": "stand_g"
+ },
+ "Fenris_400": {
+  "model": "fenrir.glb",
+  "clip": "bewusstlos"
+ },
+ "Fenris_Drunk": {
+  "model": "fenrir_drunk.glb",
+  "clip": "bad_stand"
+ },
+ "Holzpuppe": {
+  "model": "obw_puppe_a.glb",
+  "clip": "standard"
+ },
+ "Trainingspuppe": {
+  "model": "obw_puppe_b.glb",
+  "clip": "standard"
+ },
+ "Zauntor_a": {
+  "model": "obw_zaun_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Krone": {
+  "model": "krone.glb"
+ },
+ "Dummy_Trompete": {
+  "model": "trompete.glb",
+  "clip": "standard"
+ },
+ "Dummy_Joint_a": {
+  "model": "joint_a.glb",
+  "clip": "standard"
+ },
+ "Halbzeug_Taschenrechner": {
+  "model": "taschenrechner.glb",
+  "clip": "standard"
+ },
+ "Dummy_Koenigsschlafmuetze": {
+  "model": "koenigsschlafmuetze.glb"
+ },
+ "Odin": {
+  "model": "odin.glb",
+  "clip": "d_2170_warten"
+ },
+ "Dummy_L1": {
+  "model": "l1.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_regenbogen_a": {
+  "model": "obw_regenbogen_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_regenbogen_b": {
+  "model": "obw_regenbogen_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_wieduwillst": {
+  "model": "obw_wieduwillst.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_insel_a": {
+  "model": "obw_insel_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_insel_b_a": {
+  "model": "obw_insel_b_a.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_insel_b_b": {
+  "model": "obw_insel_b_b.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_insel_b_c": {
+  "model": "obw_insel_b_c.glb",
+  "clip": "standard"
+ },
+ "Dummy_Obw_insel_c": {
+  "model": "obw_insel_c.glb",
+  "clip": "standard"
+ },
+ "Fenris_001": {
+  "model": "fenrir_001.glb",
+  "clip": "bad_stand"
+ },
+ "Fenris_002": {
+  "model": "fenrir_002.glb",
+  "clip": "thron_sitzen"
+ },
+ "Fenris_003": {
+  "model": "fenrir_003.glb",
+  "clip": "bad_stand"
+ },
+ "AK47": {
+  "model": "ak.glb",
+  "clip": "standard"
+ },
+ "MP5": {
+  "model": "mp5.glb",
+  "clip": "standard"
+ },
+ "M4": {
+  "model": "m4.glb",
+  "clip": "standard"
+ },
+ "Para": {
+  "model": "para.glb",
+  "clip": "standard"
+ },
+ "M3_super_90": {
+  "model": "m3_super_90.glb",
+  "clip": "standard"
+ },
+ "Duals": {
+  "model": "duals.glb",
+  "clip": "standard"
+ },
+ "Awp": {
+  "model": "awp.glb",
+  "clip": "standard"
+ },
+ "Deagle": {
+  "model": "deagle.glb",
+  "clip": "standard"
+ },
+ "FlammenwerferK": {
+  "model": "lava_flammenwerfer.glb",
+  "clip": "standard"
+ },
+ "Tuer_LavaK": {
+  "model": "lava_tuer.glb",
+  "clip": "standard"
+ },
+ "Lava_DisplayK": {
+  "model": "lava_pfeil.glb",
+  "clip": "standard"
+ },
+ "Amboss": {
+  "model": "lava_amboss_b.glb",
+  "clip": "standard"
+ },
+ "Lavabrut": {
+  "model": "brut.glb",
+  "clip": "warten_a"
+ },
+ "Schalter_knopf_lava_1": {
+  "model": "lava_schalter_a.glb",
+  "clip": "standard"
+ },
+ "Schalter_knopf_lava_2": {
+  "model": "lava_schalter_a.glb",
+  "clip": "standard"
+ },
+ "Schalter_knopf_lava_3": {
+  "model": "lava_schalter_a.glb",
+  "clip": "standard"
+ },
+ "Schalter_knopf_lava_4": {
+  "model": "lava_schalter_a.glb",
+  "clip": "standard"
+ },
+ "Schalter_knopf_lava_5": {
+  "model": "lava_ventil.glb",
+  "clip": "standard"
+ },
+ "Schalter_knopf_lava_6": {
+  "model": "lava_ventil.glb",
+  "clip": "standard"
+ }
+}

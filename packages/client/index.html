@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="%APP_NAME%" />
+    <title>%APP_NAME%</title>
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#241c12" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/panels.css" />
+    <link rel="stylesheet" href="/src/chat.css" />
+    <link rel="stylesheet" href="/src/layers.css" />
+  </head>
+  <body class="loading">
+    <!-- Shown until the first screen is drawn (a phone on a slow connection waits a few seconds for the app):
+         The owner's loading picture (/res/ui/loading.png, the asset-loader slot) once it's in, the icon until then. -->
+    <div id="splash"><img class="splashIcon" src="/icon-192.png" width="96" height="96" alt="" /><span class="splashIcon">%APP_NAME%</span><span class="splashIcon loadingWord">Loading…</span><img id="splashArt" src="/res/ui%2Floading.png" alt="" /></div>
+    <!-- The page's first script (the splash's picture, a start that hangs): a file, not inline, under the page's
+         Content-Security-Policy (securityHeaders.ts); a plain script, so it runs at once. -->
+    <script src="/src/boot/boot.js"></script>
+    <!-- No bar over the game on any screen (2026-10-31): the game reaches every edge of the window, our only controls
+         are the two floating round buttons (☰ and Feedback). A page error shows here, a note over the game's foot. -->
+    <div id="status" role="status"></div>
+    <!-- The page menu (pageMenu.ts), as one panel of icon tiles (iconMenu.ts) or, classic, this list.
+         The game's own options, ours, sound and full screen up top; the pages and the players' tools behind More…. -->
+    <div id="toolbar" role="menu">
+      <button id="menuTurn" class="item wide" title="Turn the screen to the other way (upright / sideways)" hidden>&#x27F3; Turn the screen</button>
+      <button id="menuSysOptions" class="item wide" title="The game's own options: speed, save, leave the game" hidden>Game options</button>
+      <button id="menuSeats" class="item wide" title="Hot seat: hand a seat to the computer when someone has to leave, or back to a person" hidden>Players</button>
+      <button id="options" class="item" title="What the original has no window for: the layout, one-handed play, language, the classic interface and our additions">Settings…</button>
+      <button id="menuLayouts" class="item" title="This screen in each layout: upright, sideways, one-handed. Tap one to take it">Layouts…</button>
+      <button id="mute" class="item" title="Toggle sound (M)" hidden>Sound: on</button>
+      <button id="menuInstall" class="item" title="Put the game on the home screen" hidden>Install the game</button>
+      <button id="menuFull" class="item" title="Full screen">Full screen</button>
+      <button id="menuReload" class="item wide" title="Load the page again, for the newest version. The game is kept, saved as you play">Reload (the game is kept)</button>
+      <button id="menuMore" class="item wide" aria-expanded="false" title="The pages, multiplayer, offline play and the players' tools">More…</button>
+      <div id="menuMoreList" hidden>
+        <nav><a href="#menu" id="navMenu">Menu</a> · <a href="#lobby" id="navLobby">Multiplayer</a> · <a href="#matrix" id="navMatrix">Matrix</a> · <a href="#replay" id="navReplay">Replay</a></nav>
+        <button id="offline" class="item" title="The whole game on this device, to play without a connection">Play offline…</button>
+      </div>
+      <span id="menuVersion"></span>
+    </div>
+    <button id="menuToggle" title="Menu">&#9776;</button>
+    <div id="stage"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

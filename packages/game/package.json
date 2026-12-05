@@ -1,0 +1,17 @@
+{
+  "name": "@app/game",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./view": "./src/view/index.ts",
+    "./assets": "./src/assets.ts"
+  },
+  "dependencies": {
+    "@app/kit": "*",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0"
+  }
+}

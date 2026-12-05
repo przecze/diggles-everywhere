@@ -1,0 +1,28 @@
+{
+  "name": "diggles-everywhere",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/kit",
+    "packages/game",
+    "packages/server",
+    "packages/host",
+    "packages/client",
+    "packages/sim"
+  ],
+  "scripts": {
+    "dev": "npm run host & npm run dev -w @app/client",
+    "host": "node --watch packages/host/src/main.ts",
+    "build": "npm run build -w @app/client",
+    "start": "cd packages/client && (node ../host/src/main.ts & node serve.ts)",
+    "typecheck": "tsc -p .",
+    "test": "node --test 'packages/*/test/*.test.ts'",
+    "import": "python3 tools/import/import.py",
+    "scenecheck": "node packages/sim/src/scenecheck.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  }
+}

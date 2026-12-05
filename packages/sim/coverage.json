@@ -1,0 +1,600 @@
+{
+ "generated": "2026-11-12T20:57:22.651Z",
+ "game": "diggles",
+ "kinds": [
+  {
+   "id": "action",
+   "name": "Gnome actions",
+   "entries": [
+    {
+     "id": "cave",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "dig",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "cross",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "climb",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "fell",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "clock",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "hats",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "walk",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "pickup",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "unpackHeld",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "carryBox",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "layBox",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "ladder",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "drop",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "use",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "tellDig",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "catchHamster",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "workplace",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "standIn",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "fog",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "eat",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "bathe",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "eatPlace",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "sleep",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "mood",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "fun",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "fill",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "strike",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "water",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "swim",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "family",
+     "proof": null,
+     "playable": null,
+     "uses": 102
+    },
+    {
+     "id": "partners",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "sneak",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "clanwar",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "elevator",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "smash",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "invent",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "fight",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "slots",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "pack",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "hunt",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    }
+   ]
+  },
+  {
+   "id": "building",
+   "name": "Buildings",
+   "entries": [
+    {
+     "id": "Feuerstelle",
+     "proof": null,
+     "playable": null,
+     "uses": 56
+    },
+    {
+     "id": "Zelt",
+     "proof": null,
+     "playable": null,
+     "uses": 56
+    },
+    {
+     "id": "Hauklotz",
+     "proof": null,
+     "playable": null,
+     "uses": 72
+    },
+    {
+     "id": "Steinmetz",
+     "proof": null,
+     "playable": null,
+     "uses": 29
+    },
+    {
+     "id": "Plattmachfalle",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Leiter",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Grabstein",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Schreinerei",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Brauerei",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Bar",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Aufzug",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Farm",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Tischlerei",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Mittelalterkueche",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Mittelalterwohnzimmer",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Mittelalterbad",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Mittelalterschlafzimmer",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Energie",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Laufrad",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Wachhaus",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Lager",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Holztuer",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Grenzstein",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    }
+   ]
+  },
+  {
+   "id": "item",
+   "name": "Items",
+   "entries": [
+    {
+     "id": "Pilzhut",
+     "proof": null,
+     "playable": null,
+     "uses": 385
+    },
+    {
+     "id": "Pilzstamm",
+     "proof": null,
+     "playable": null,
+     "uses": 385
+    },
+    {
+     "id": "Stein",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Grillpilz",
+     "proof": null,
+     "playable": null,
+     "uses": 813
+    },
+    {
+     "id": "Kiste",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Keule",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Steinschleuder",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Zipfelmuetze",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Reithamster",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Holzkiepe",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Bier",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Schatz",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Kleiner_Heiltrank",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Raupensuppe",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Grillhamster",
+     "proof": null,
+     "playable": null,
+     "uses": 13
+    }
+   ]
+  },
+  {
+   "id": "creature",
+   "name": "Creatures",
+   "entries": [
+    {
+     "id": "Hamster",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Raupe",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Troll",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Wuker",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "name": "Story",
+   "entries": [
+    {
+     "id": "urw_3",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "ErsterKontakt",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "ZweiterKontakt",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Urw_025",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "RingCheck",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "Urw_040",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "urw_040_c",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "clip_008",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "wusch",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "urw_22",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    },
+    {
+     "id": "urw_6a",
+     "proof": null,
+     "playable": null,
+     "uses": 0
+    }
+   ]
+  }
+ ]
+}
