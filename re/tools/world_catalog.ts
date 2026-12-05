@@ -1,7 +1,7 @@
 // The jungle's template catalog for the world's growth (packages/game/src/world/growth.ts), made from the original's
 // files: the pieces the level generator grows caves from (Scripts/init/lginit.tcl: Urwald.Std = tcl/urw_gng_*,
-// urw_gsg_*, urw_hol_*), each with its size, its doors (Templates/ent/<pmp>.ent `map_entry 1 X Y`, quantized as
-// The engine: Diggles-Unity LevelGenerator.cs LoadMeta), the objects of the filter classes it brings (the cost's
+// urw_gsg_*, urw_hol_*), each with its size, its doors (Templates/ent/<pmp>.ent `map_entry 1 X Y`, placed as the
+// engine's loader the engine places them), the objects of the filter classes it brings (the cost's
 // object counts), and what it stamps into the rules' tiles (the whole template composed alone: open / deep / material
 // and floor per tile, its objects); and the story's own caves (Scripts/gameplay/CampaignInit.tcl: the jungle's
 // `sm_add_temp` registry and the `sm_def_temp_group` composites).
@@ -154,28 +154,28 @@ for (const line of init.split("\n")) {
 
 // ---- the pieces ----
 const bdb = parseBdb(new Uint8Array(read(join(data, "BlockDB1.BDB"))!));
-const quant = (px: number) => ((px + (px >= 0 ? 7 : -7)) >> 3) & ~3;
-/** Doors from the .ent sidecar (the engine :219-346): 4-aligned plus the half-cell offset of the edge, the side from the boundary. */
+/**
+ * Doors from the .ent sidecar (the engine's template loader, the engine :219-346). An entry is a point in pixels (8 a
+ * tile); the 4-tile block it falls in, and in that block the edge it is nearest to (the block cut along both
+ * diagonals), give the door: the middle of that edge. A door counts only on the piece's border, its side the border's.
+ */
+const EDGE_MIDDLE: Record<"top" | "right" | "bottom" | "left", [number, number]> = { top: [2, 0], right: [4, 2], bottom: [2, 4], left: [0, 2] };
+const blockOf = (px: number) => ((px + (px < 0 ? -7 : 7)) >> 3) & ~3;
+const inBlock = (px: number) => ((px % 32) + 32) % 32;
 function doors(pmpBase: string, w: number, h: number): [number, number, number][] {
   const ent = text(join(T, "ent", pmpBase + ".ent"));
-  if (!ent) return [];
   const out: [number, number, number][] = [];
-  for (const line of ent.split("\n")) {
-    const t = line.trim().split(/\s+/);
-    if (t.length < 4 || t[0] !== "map_entry" || t[1] !== "1") continue;
-    const xp = Number(t[2]);
-    const yp = Number(t[3]);
-    let qx = quant(xp);
-    let qy = quant(yp);
-    const rx = ((xp % 32) + 32) % 32;
-    const ry = ((yp % 32) + 32) % 32;
-    if (ry < rx) {
-      if (rx + ry < 32) qx += 2;
-      else (qx += 4), (qy += 2);
-    } else if (rx + ry < 32) qy += 2;
-    else (qx += 2), (qy += 4);
-    const dir = qy === 0 ? 1 : qx === 0 ? 0 : qx === w ? 2 : qy === h ? 3 : -1;
-    if (dir >= 0) out.push([qx, qy, dir]);
+  for (const line of ent ? ent.split("\n") : []) {
+    const [kind, live, xs, ys] = line.trim().split(/\s+/);
+    if (kind !== "map_entry" || live !== "1" || ys === undefined) continue;
+    const px = Number(xs);
+    const py = Number(ys);
+    const nearTopLeft = inBlock(px) + inBlock(py) < 32;
+    const edge = inBlock(py) < inBlock(px) ? (nearTopLeft ? "top" : "right") : nearTopLeft ? "left" : "bottom";
+    const x = blockOf(px) + EDGE_MIDDLE[edge][0];
+    const y = blockOf(py) + EDGE_MIDDLE[edge][1];
+    const side = ([[y === 0, 1], [x === 0, 0], [x === w, 2], [y === h, 3]] as const).find(([on]) => on)?.[1];
+    if (side !== undefined) out.push([x, y, side]);
   }
   return out;
 }

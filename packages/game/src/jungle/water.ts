@@ -1,5 +1,5 @@
-// Water as the original's CFluid (Diggles-Unity Docs/FLUID_SYSTEM_RE.md, WATER_PHASE1_RE.md §4 and its FluidSystem.cs
-// port): one fill value per tile (a share of the tile's capacity), sources and drains placed by the templates (Wasser,
+// Water as the original's CFluid (its laws and numbers from the engine, as Diggles-Unity's Docs/FLUID_SYSTEM_RE.md and
+// WATER_PHASE1_RE.md §4 read them; the code here is our own): one fill value per tile (a share of the tile's capacity), sources and drains placed by the templates (Wasser,
 // Wasserabsaug, WasserTrans), stoppers (WasserstopperH/V), and one flow pass a tick (10 Hz): each active tile owns its
 // north and west boundary, the snapshot's pressure difference times the aperture and the medium's relaxation, plus the
 // aged directional work, moves water between the two (clamped to what they hold); a sparse double-buffered work list
@@ -9,7 +9,7 @@ import { TILE } from "../world/level.ts";
 import { isDoor } from "./data.ts";
 import type { State } from "./state.ts";
 
-/** Diggles.exe's constants (FluidSystem.cs: 00577b20..005789b0, 005791a0, 0057a1c0). */
+/** Diggles.exe's constants (the engine: 00577b20..005789b0, 005791a0, 0057a1c0). */
 export const FLUID = {
   /** Source units (Tcl -vpf, -volume) to native volume. */
   unit: 128,
@@ -155,27 +155,28 @@ export function underwater(s: State, x: number, y: number): boolean {
 const surface = (fill: number, rowOffset: number) => (FLUID.open.upper - FLUID.open.lower) * fill + (8 + rowOffset - FLUID.open.upper);
 const pressure = (h: number) => (h > 8 ? (h - 8) * 8 + 8 : h);
 
-/** The stoppers' permeability between two neighbouring tiles (re-quantized to the native nibble, multiplied in order). */
+/**
+ * How much a boundary between two neighbouring tiles lets through: every stopper lying across it (a flat one across an
+ * up-down boundary, an upright one across a sideways one) multiplies its permeability in, the product rounded to the
+ * engine's fifteenths of obstruction.
+ */
 function permeability(stoppers: FluidStopper[], x0: number, y0: number, x1: number, y1: number): number {
-  let result = 1;
+  const upDown = x0 === x1;
+  // The boundary as a point: where along it the flow crosses, and the line it lies on.
+  const along = upDown ? x0 + 0.5 : y0 + 0.5;
+  const line = upDown ? Math.max(y0, y1) : Math.max(x0, x1);
+  const within = (v: number, a: number, b: number) => v >= Math.min(a, b) && v <= Math.max(a, b);
+  const steps = (open: number) => 1 - Math.floor((1 - open) * 15) / 15;
+  let open = 1;
   for (const st of stoppers) {
-    const horizontal = Math.abs(st.x1 - st.x0) > Math.abs(st.y1 - st.y0);
-    const vertical = x0 === x1;
-    if (horizontal !== vertical) continue;
-    if (vertical) {
-      const b = Math.max(y0, y1);
-      const sx = x0 + 0.5;
-      if (sx < Math.min(st.x0, st.x1) || sx > Math.max(st.x0, st.x1) || b < Math.min(st.y0, st.y1) || b > Math.max(st.y0, st.y1)) continue;
-    } else {
-      const b = Math.max(x0, x1);
-      const sy = y0 + 0.5;
-      if (sy < Math.min(st.y0, st.y1) || sy > Math.max(st.y0, st.y1) || b < Math.min(st.x0, st.x1) || b > Math.max(st.x0, st.x1)) continue;
-    }
-    result *= st.perm;
-    result = 1 - Math.floor((1 - result) * 15) / 15;
-    if (result <= 0) return 0;
+    const flat = Math.abs(st.x1 - st.x0) > Math.abs(st.y1 - st.y0);
+    if (flat !== upDown) continue;
+    const across = upDown ? within(along, st.x0, st.x1) && within(line, st.y0, st.y1) : within(along, st.y0, st.y1) && within(line, st.x0, st.x1);
+    if (!across) continue;
+    open = steps(open * st.perm);
+    if (open <= 0) return 0;
   }
-  return result;
+  return open;
 }
 
 function setCell(w: Water, i: number, fill: number): boolean {
@@ -190,40 +191,48 @@ function setCell(w: Water, i: number, fill: number): boolean {
   return true;
 }
 
-const workOf = (w: Water, i: number) => (w.work[i] ??= [0, 0, 0, 0]);
+/** A tile's work: [x before, x now, y before, y now], the volume its west and north boundaries moved. */
+type Work = [number, number, number, number];
+const workOf = (w: Water, i: number): Work => (w.work[i] ??= [0, 0, 0, 0]);
+
+/** The tile capacity the flow works in (an open tile's, never under the floor). */
+const CAP = Math.max(FLUID.open.capacity, FLUID.minCapacity);
 
 /**
- * One boundary: from the north (vertical) or west neighbour into the current tile, by the snapshot's pressures; the
- * volume moved, which is the boundary's work for the next tick (its momentum term: flow goes on, decaying, once the
- * pressures even out).
+ * The volume a boundary moves this tick, from the neighbour (north or west) into the tile, by the engine's law: the
+ * pressure the snapshot's surfaces give, over 64, through the opening (its aperture times what the stoppers let
+ * through, at least the floor), times the medium's relaxation; plus the boundary's momentum. Never more than the giver
+ * holds or the taker can give back.
  */
-function transfer(s: State, w: Water, stops: FluidStopper[], snap: Map<number, number>, cx: number, cy: number, nx: number, ny: number, vertical: boolean, momentum: number): number {
-  if (!open(s, cx, cy) || !open(s, nx, ny)) return 0;
-  const ci = cy * s.w + cx;
-  const ni = ny * s.w + nx;
-  const cap = Math.max(FLUID.open.capacity, FLUID.minCapacity);
-  const cur = (w.cells[ci] ?? 0) * cap;
-  const nb = (w.cells[ni] ?? 0) * cap;
-  const aperture = Math.floor((vertical ? FLUID.open.vertical : FLUID.open.horizontal) * Math.min(1, Math.max(0, permeability(stops, cx, cy, nx, ny))));
-  if (aperture === 0) return 0;
-  const a = Math.max(aperture, FLUID.minAperture);
-  // The medium's constants: the wet one's (what flows into a dry tile), the current tile's where both are wet.
-  const M = MEDIA[(cur > 0 ? w.media?.[ci] : nb > 0 ? w.media?.[ni] : undefined) ?? 1];
-  let t = (pressure(surface(snap.get(ni) ?? 0, vertical ? 8 : 0)) - pressure(surface(snap.get(ci) ?? 0, 0))) * 0.125 * 0.125 * a * M.relax + momentum * M.momentum;
-  t = Math.min(Math.max(t, -Math.max(cur, 0)), Math.max(nb, 0));
-  if (Math.abs(t) <= FLUID.empty) return 0;
-  let nc = (cur + t) / cap;
-  let nn = (nb - t) / cap;
-  if (nc < FLUID.fillCutoff) nc = 0;
-  if (nn < FLUID.fillCutoff) nn = 0;
-  // The medium goes with what flows into a dry tile.
+function flowAcross(open: number, vertical: boolean, here: number, there: number, held: [number, number], medium: { relax: number; momentum: number }, momentum: number): number {
+  const opening = Math.floor((vertical ? FLUID.open.vertical : FLUID.open.horizontal) * Math.min(1, Math.max(0, open)));
+  if (opening === 0) return 0;
+  const head = pressure(surface(there, vertical ? 8 : 0)) - pressure(surface(here, 0));
+  const v = (head / 64) * Math.max(opening, FLUID.minAperture) * medium.relax + momentum * medium.momentum;
+  return Math.min(Math.max(v, -Math.max(held[0], 0)), Math.max(held[1], 0));
+}
+
+/** One boundary of a tile with its north or west neighbour: the flow worked out and the two tiles' fills set. */
+function boundary(s: State, w: Water, stops: FluidStopper[], snap: Map<number, number>, x: number, y: number, nx: number, ny: number, momentum: number): number {
+  if (!open(s, x, y) || !open(s, nx, ny)) return 0;
+  const i = y * s.w + x;
+  const n = ny * s.w + nx;
+  const held: [number, number] = [(w.cells[i] ?? 0) * CAP, (w.cells[n] ?? 0) * CAP];
+  // The wet side's medium decides (this tile's where both are wet).
+  const kind = (held[0] > 0 ? w.media?.[i] : held[1] > 0 ? w.media?.[n] : undefined) ?? 1;
+  const moved = flowAcross(permeability(stops, x, y, nx, ny), nx === x, snap.get(i) ?? 0, snap.get(n) ?? 0, held, MEDIA[kind], momentum);
+  if (Math.abs(moved) <= FLUID.empty) return 0;
+  const fill = (v: number) => (v / CAP < FLUID.fillCutoff ? 0 : v / CAP);
+  const mine = fill(held[0] + moved);
+  const theirs = fill(held[1] - moved);
+  // What flows into a dry tile takes its medium along.
   if (w.media) {
-    if (cur <= 0 && nc > 0 && w.media[ni]) w.media[ci] = w.media[ni];
-    if (nb <= 0 && nn > 0 && w.media[ci]) w.media[ni] = w.media[ci];
+    if (held[0] <= 0 && mine > 0 && w.media[n]) w.media[i] = w.media[n];
+    if (held[1] <= 0 && theirs > 0 && w.media[i]) w.media[n] = w.media[i];
   }
-  setCell(w, ci, nc);
-  setCell(w, ni, nn);
-  return t;
+  setCell(w, i, mine);
+  setCell(w, n, theirs);
+  return moved;
 }
 
 /** The open tiles right over a tile, up to the first rock (how high a column of fluid can stand over it). */
@@ -314,49 +323,63 @@ export function waterTick(s: State): boolean {
   // touch; ours looks instead, twice a second, for still water with an open way down or a lower neighbour, so every
   // way of changing the world is covered, whoever changes it.
   if (s.tick % 5 === 0) w.active.push(...restless(s, w, stops));
-  // Sorted by row, then column; each snapshot taken before any moves (the native's dual fill buffers).
   const active = [...new Set(w.active)].sort((a, b) => a - b);
-  const snap = new Map<number, number>();
-  for (const i of active) {
-    const st = workOf(w, i);
-    snap.set(i, w.cells[i] ?? 0);
-    snap.set(i - 1, w.cells[i - 1] ?? 0);
-    snap.set(i - s.w, w.cells[i - s.w] ?? 0);
-    st[0] = st[1];
-    st[2] = st[3];
-    st[1] = 0;
-  }
+  const snap = snapshot(s, w, active);
   for (const i of active) {
     const x = i % s.w;
     const y = Math.floor(i / s.w);
-    const st = workOf(w, i);
-    const mx = st[0] + (w.work[i - 1]?.[0] ?? 0);
-    const my = st[2] + (y > 0 ? (w.work[i - s.w]?.[2] ?? 0) : 0);
-    const ty = y > 0 ? transfer(s, w, stops, snap, x, y, x, y - 1, true, my) : 0;
-    const tx = x > 0 ? transfer(s, w, stops, snap, x, y, x - 1, y, false, mx) : 0;
-    if (ty || tx) changed = true;
-    // A source keeps its tile's wake (0.05) on top of what moved.
-    st[1] = tx;
-    st[3] = ty + (wake.has(i) ? FLUID.wake : 0);
+    const work = workOf(w, i);
+    // A boundary's momentum: its own work of the tick before and the work its neighbour's matching boundary did.
+    const fromNorth = y > 0 ? boundary(s, w, stops, snap, x, y, x, y - 1, work[2] + (w.work[i - s.w]?.[2] ?? 0)) : 0;
+    const fromWest = x > 0 ? boundary(s, w, stops, snap, x, y, x - 1, y, work[0] + (w.work[i - 1]?.[0] ?? 0)) : 0;
+    if (fromNorth || fromWest) changed = true;
+    work[1] = fromWest;
+    // A source's tile keeps its wake on top of what moved.
+    work[3] = fromNorth + (wake.has(i) ? FLUID.wake : 0);
   }
-  // The next list: work left with water on either side, and every tile a source changed.
-  const next = new Set<number>();
-  const add = (i: number) => i >= 0 && i < s.tiles.length && next.add(i);
-  for (const i of active) {
-    const st = w.work[i];
-    if (!st) continue;
-    const wet = (j: number) => (w.cells[j] ?? 0) !== 0;
-    const v = Math.abs(st[3]) > FLUID.activity && (wet(i) || wet(i - s.w));
-    const h = Math.abs(st[1]) > FLUID.activity && (wet(i) || wet(i - 1));
-    if (v || h) add(i), add(i + 1), add(i + s.w);
-    if (h) add(i - 1);
-    if (v) add(i - s.w);
-  }
-  for (const i of wake) add(i), add(i + 1), add(i + s.w);
-  w.active = [...next];
-  // Work kept only for the tiles still moving.
-  for (const k of Object.keys(w.work)) if (!next.has(Number(k))) delete w.work[Number(k)];
+  w.active = stillMoving(s, w, active, wake);
+  // Work is kept only for the tiles still moving.
+  const moving = new Set(w.active);
+  for (const k of Object.keys(w.work)) if (!moving.has(Number(k))) delete w.work[Number(k)];
   return changed;
+}
+
+/**
+ * The fills the flow reads, taken before anything moves (the engine keeps two buffers): each active tile's and its
+ * north and west neighbours'. Each tile's work ages a tick (now becomes before; the sideways now starts at nothing).
+ */
+function snapshot(s: State, w: Water, active: number[]): Map<number, number> {
+  const snap = new Map<number, number>();
+  for (const i of active) {
+    const work = workOf(w, i);
+    for (const k of [i, i - 1, i - s.w]) snap.set(k, w.cells[k] ?? 0);
+    work[0] = work[1];
+    work[2] = work[3];
+    work[1] = 0;
+  }
+  return snap;
+}
+
+/**
+ * The tiles for the next tick: round a boundary that moved more than the activity floor with water on either side,
+ * the tile, its east and south neighbours and the neighbour across it; round every tile a source changed, the tile
+ * and its east and south neighbours.
+ */
+function stillMoving(s: State, w: Water, active: number[], wake: Set<number>): number[] {
+  const next = new Set<number>();
+  const add = (...is: number[]) => is.forEach((i) => i >= 0 && i < s.tiles.length && next.add(i));
+  const wet = (j: number) => (w.cells[j] ?? 0) !== 0;
+  for (const i of active) {
+    const work = w.work[i];
+    if (!work) continue;
+    const down = Math.abs(work[3]) > FLUID.activity && (wet(i) || wet(i - s.w));
+    const side = Math.abs(work[1]) > FLUID.activity && (wet(i) || wet(i - 1));
+    if (down || side) add(i, i + 1, i + s.w);
+    if (side) add(i - 1);
+    if (down) add(i - s.w);
+  }
+  for (const i of wake) add(i, i + 1, i + s.w);
+  return [...next];
 }
 
 /**

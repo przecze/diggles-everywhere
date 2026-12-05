@@ -1,9 +1,8 @@
 // The jungle grows as you dig, as the original's: CStoryMgr (the story map, the dig latch, the free rect and the story
 // caves) and CLevelGenerator (the lg_* grower), driven by story.tcl's idle state, `generate_next` and `load_next`.
-// After Diggles-Unity Docs/WORLDGEN_ORIGINAL_RE.md (the decompiled laws, cited by function and line) and its ports
-// Assets/Diggles/Runtime/World/LevelGenerator.cs and Tcl/Engine/DigglesTclEngine.cs (CmdSmGetLevelInfo,
-// CmdLgSetStartTemplatePro, StoryDigNotify, lg_get_level); the pieces come from the original's templates
-// (re/tools/world_catalog.ts → game-assets/world/urwald.json).
+// The laws and numbers are the engine's (the decompile, cited by function and line; Diggles-Unity's
+// Docs/WORLDGEN_ORIGINAL_RE.md reads it the same way), the code our own: the grower is world/grower.ts. The pieces come
+// from the original's templates (re/tools/world_catalog.ts → game-assets/world/urwald.json).
 //
 // The chain: a dig of a planned tunnel toward rock nobody grew yet adds pressure (DigNotify: +2 sideways, +4 down, +1
 // up); past 32 it latches a breakthrough one cell ahead. Every 0.5 s the StoryMgr streams one waiting piece into the
@@ -12,6 +11,7 @@
 // cell past the breakthrough facing on (lg_set_starttemplatepro), and a cluster grown from it door to door until every
 // door is mated or capped (lg_start); a cluster that can't close fails whole, and the next dig there tries again.
 // Pure: no files, no DOM. Coordinates are world tiles (the original's 512 × 640 map); the story map's cells are 4 × 4.
+import { Grower, type Job, type Piece } from "./grower.ts";
 import type { LevelObject } from "./level.ts";
 
 // ---- the catalog (static, from the files) ------------------------------------------------------------------------
@@ -483,31 +483,33 @@ export function generateNext(cat: Catalog, g: Growth, w: World, cx: number, cy: 
   const tune = ZONES[zone?.name ?? "Urwald"] ?? ZONES.Urwald;
   if (zone) cat = { ...cat, temps: zone.temps };
   const sort: [number, number] = [cx * MAP.res, cy * MAP.res];
-  const gen = new Generator(cat, g, w, { pre: zone?.pre ?? "urw_", hol: tune.hol, base: zone ? base : 0 });
-  const info = gen.levelInfo(cx, cy);
+  const dice = new Dice(w, g, MAP);
+  const grower = newGrower(cat, g, dice, { pre: zone?.pre ?? "urw_", hol: tune.hol });
+  const frame = frameAt(cat, g, dice, grower, cx, cy, zone ? base : 0);
+  const info = frame.rect;
   if (info.w * MAP.res < 16 || info.h * MAP.res < 16) return markCells(g, cx, cy, 1, 1), (out.why = `too small: ${info.w}x${info.h} cells at ${info.x},${info.y}`), out;
-  const pro = gen.startTemplatePro(info);
-  if (pro.utemp === "nodigmark") return markCells(g, cx, cy, 1, 1), (out.why = "no dig mark"), out;
-  if (pro.w * MAP.res < 16 || pro.h * MAP.res < 16) return markCells(g, cx, cy, 1, 1), (out.why = "too small"), out;
+  const plan = startJob(cat, g, w, dice, grower, frame);
+  if (!plan) return markCells(g, cx, cy, 1, 1), (out.why = "no dig mark"), out;
+  if (plan.rect.w * MAP.res < 16 || plan.rect.h * MAP.res < 16) return markCells(g, cx, cy, 1, 1), (out.why = "too small"), out;
   // A story cave: the ring pieces out of the pool (lg_tp_setfilter " $zone.Std.Gsg ", the engine removes them).
-  if (pro.utemp) gen.pool = gen.pool.filter((p) => p.g !== "Gsg");
+  if (plan.cave) grower.pool = grower.pool.filter((p) => p.g !== "Gsg");
   // define_obj_counts: a deficit of a wanted class steers the cost toward pieces bringing it (lg_set_objcount c 0 n 32).
   for (const [cls, want] of Object.entries(tune.oc)) {
     const have = cls === "Pilz" ? w.count(["Pilz"]) + Math.trunc(w.count(["Pilzhut", "Pilzstamm"]) / 3) : w.count([cls]);
-    if (want - have > 0) gen.objCons.set(cls, { min: 0, max: want - have, stride: 32 });
+    if (want - have > 0) grower.wants.set(cls, { min: 0, max: want - have, stride: 32 });
   }
-  const level = gen.start();
-  out.utemp = pro.utemp;
+  const level = grower.grow(plan.job);
+  out.utemp = plan.cave;
   if (!level.length) {
     // A failed generation marks nothing and keeps the weight: the next dig there latches again (story.tcl :210-221).
     if (g.failcount >= 4) g.failcount = 0;
     g.failcount++;
-    out.why = gen.fail || "nothing placed";
+    out.why = grower.fail || "nothing placed";
     return out;
   }
   // lg_get_level (the engine): every placement's cells grown, the pressure gone, object pieces counted as emitted.
   for (const [n, x, y] of level) {
-    const p = gen.piece(n)!;
+    const p = grower.piece(n)!;
     markTiles(g, x, y, p.w, p.h);
     if (p.oc) g.emitted[n] = (g.emitted[n] ?? 0) + 1;
   }
@@ -540,14 +542,14 @@ export function generateNext(cat: Catalog, g: Growth, w: World, cx: number, cy: 
   // sm_draw_stone -exlimit (the engine, story.tcl generate_next, before the pieces are stamped): an `-exclusive`
   // cave just placed gets stone over the rows of its `-stoneidx` piece (else its own), from one side of the map to the
   // other, so the gate, the dragon or the bridge is the only way on; the band's cells are grown.
-  const ex = pro.utemp ? cat.temps.find((t) => t.name === pro.utemp && t.exclusive) : undefined;
+  const ex = plan.cave ? cat.temps.find((t) => t.name === plan.cave && t.exclusive) : undefined;
   if (ex) {
     const sub = ex.stoneidx !== undefined ? groupOf(cat, ex.name)?.subs[ex.stoneidx]?.[0] : undefined;
     const own = new Set(sub ? [sub] : (groupOf(cat, ex.name)?.subs.map((x) => x[0]) ?? [ex.name]));
     const at = level.filter(([n]) => own.has(n));
     if (at.length) {
       const y0 = Math.min(...at.map(([, , y]) => y));
-      const y1 = Math.max(...at.map(([n, , y]) => y + gen.piece(n)!.h));
+      const y1 = Math.max(...at.map(([n, , y]) => y + grower.piece(n)!.h));
       out.band = [y0, y1];
       (g.bands ??= []).push([y0, y1]);
       markCells(g, 0, y0 >> 2, CW, (y1 - y0) >> 2);
@@ -573,11 +575,12 @@ export function growMap(cat: Catalog, zone: string, presets: [string, number, nu
   const pre = { Urwald: "urw_", Metall: "swf_", Kristall: "kris_", Lava: "lava_" }[zone] ?? "urw_";
   const tune = ZONES[zone] ?? ZONES.Urwald;
   const g = newGrowth();
-  const gen = new Generator(cat, g, { rand, count: () => 0, tunnel: () => false }, { pre, hol: tune.hol, base: 0 }, map);
+  const dice = new Dice({ rand, count: () => 0, tunnel: () => false }, g, map);
+  const grower = newGrower(cat, g, dice, { pre, hol: tune.hol });
   const area = { x0: 16, y0: 16, x1: map.w - 16, y1: map.h - 16 };
-  gen.presets(presets.map(([n, x, y]) => [n, x - area.x0, y - area.y0]), area, opt);
-  const pieces = gen.start();
-  return { pieces, why: pieces.length ? "" : gen.fail };
+  const forced = presets.map(([n, x, y]): [string, number, number] => [n, x - area.x0, y - area.y0]);
+  const pieces = grower.grow({ area, forced, ways: [], courts: [], share: { least: 0, opt, max: 1 } });
+  return { pieces, why: pieces.length ? "" : grower.fail };
 }
 
 /**
@@ -617,768 +620,290 @@ export function nextStamp(g: Growth): [string, number, number] | null {
   return g.buffer.shift() ?? null;
 }
 
-// ---- the generator (CStoryMgr's level info and start, CLevelGenerator) -------------------------------------------
+// ---- where a generation grows, and what it must hold (CStoryMgr's level info and start) ------------------------
 
-interface Piece extends CatPiece {
-  value: number;
-  total: number;
-  sides: number;
-  placed: number;
-}
-
-interface Door {
+/** A rect of story-map cells. */
+interface Cells {
   x: number;
   y: number;
-  dir: number;
+  w: number;
+  h: number;
 }
 
-const INT_MAX = 2147483647;
-/** The engine: the margin painted on a grown piece's doorless sides. */
-const MARGIN = 4;
+/** What the story map settled for a generation: the free cells round the scan cell, the rect fitted in them, the cave. */
+interface Frame {
+  free: Cells;
+  scan: [number, number];
+  rect: Cells;
+  cave: string;
+}
 
-class Generator {
-  private pieces = new Map<string, Piece>();
-  pool: Piece[];
-  objCons = new Map<string, { min: number; max: number; stride: number }>();
-  fail = "";
-  // sm_get_level_info's results (+0x38..+0x64)
-  private raw = { x: 0, y: 0, w: 0, h: 0 };
-  private scanX = 0;
-  private scanY = 0;
-  private rect = { x: 0, y: 0, w: 0, h: 0 };
-  private utemp = "";
-  // lg_set_starttemplatepro's records (+0x194, +0xa4, +0x17c)
-  private forced: [string, number, number][] = [];
-  private connections: { src: number; dst: number }[] = [];
-  private reserved: [number, number, number, number][] = [];
-  // the run (lg_start)
-  private area = { x0: 0, y0: 0, x1: 0, y1: 0 };
-  private aw = 0;
-  private ah = 0;
-  private grid = new Int32Array(0);
-  private filled = 0;
-  private frontier: Door[] = [];
-  private placedList: { p: Piece; x: number; y: number; flag: number }[] = [];
-  private objPlaced = new Map<string, number>();
-  private objPieces: [number, number, number][] = [];
-  private seedState = -1;
-  private ratio = { a: 0, opt: 0.1, max: 1 };
-  private varAccum = 0;
-  private buckets: Map<number, Piece[]> | null = null;
-
-  private cat: Catalog;
-  private g: Growth;
+/** The dice and the map, for the story map's part and the grower's. */
+class Dice {
   private w: World;
-
-  /** The zone's own: its files' prefix, its cave pieces' value, where it begins (the depth bands count from there). */
-  private zone: { pre: string; hol: number; base: number };
-
-  /** The map's size (`map create`): the campaign's 512 × 640, a multiplayer map's own (world/multi.ts). */
+  private g: Growth;
   private map: { w: number; h: number };
-
-  constructor(cat: Catalog, g: Growth, w: World, zone: { pre: string; hol: number; base: number }, map: { w: number; h: number } = MAP) {
-    this.zone = zone;
-    this.map = map;
-    this.cat = cat;
-    this.g = g;
+  constructor(w: World, g: Growth, map: { w: number; h: number }) {
     this.w = w;
-    for (const p of cat.pieces) {
-      let sides = 0;
-      for (const [, , d] of p.d) sides |= d === 1 ? 1 : d === 2 ? 2 : d === 3 ? 4 : 8;
-      const total = Object.values(p.oc ?? {}).reduce((a, b) => a + b, 0);
-      this.pieces.set(p.n, { ...p, value: p.g === "Hol" ? zone.hol : 1, total, sides, placed: 0 });
-    }
-    // lg_tp_clear; lg_tp_addtemplatesets "$zone.Std"; lg_tp_objfilter {Troll Zwerg} (the catalog's pool order).
-    this.pool = [...this.pieces.values()].filter((p) => p.g && p.n.startsWith(zone.pre));
+    this.g = g;
+    this.map = map;
   }
+  /** 0 .. 1. */
+  chance = () => this.w.rand();
+  /** A 15-bit roll. */
+  roll = () => Math.floor(this.w.rand() * 32768);
+  /** 0 .. n - 1 (0 for none). */
+  below = (n: number) => (n <= 0 ? 0 : Math.floor(this.w.rand() * n));
+  /** A piece at map tiles: 8 inside the map's window, over no stamped template. */
+  onMap = (p: CatPiece, x: number, y: number): boolean => {
+    const off = this.g.off ?? 0;
+    if (x < 8 || y < 8 + off || x + p.w >= this.map.w - 8 || y + p.h >= this.map.h + off - 8) return false;
+    return !this.g.tpl.some(([tx, ty, tw, th]) => x < tx + tw && tx < x + p.w && y < ty + th && ty < y + p.h);
+  };
+  /** The same, at a block corner. */
+  fits = (p: CatPiece, x: number, y: number) => !((x | y) & 3) && this.onMap(p, x, y);
+}
 
-  piece(n: string): Piece | undefined {
-    return this.pieces.get(n.replace(/\.tcl$/, ""));
+function newGrower(cat: Catalog, g: Growth, dice: Dice, zone: { pre: string; hol: number }): Grower {
+  return new Grower(cat.pieces, cat.filter, zone.hol, zone.pre, { roll: dice.roll, onMap: dice.onMap, emitted: (n) => g.emitted[n] ?? 0 });
+}
+
+/** A story cave's pieces at their offsets: a composite's, else the template alone (none if a piece is missing). */
+function cavePieces(cat: Catalog, grower: Grower, name: string): [Piece, number, number][] | null {
+  const grp = groupOf(cat, name);
+  const list: [string, number, number][] = grp ? grp.subs : [[name, 0, 0]];
+  const out: [Piece, number, number][] = [];
+  for (const [n, dx, dy] of list) {
+    const p = grower.piece(n);
+    if (!p) return null;
+    out.push([p, dx, dy]);
   }
+  return out;
+}
 
-  /** rand & 0x7fff */
-  private r15 = () => Math.floor(this.w.rand() * 32768);
-  /** System.Random.Next(n) */
-  private next = (n: number) => (n <= 0 ? 0 : Math.floor(this.w.rand() * n));
+/** How far a story cave reaches (tiles), [0, 0] if one of its pieces is missing. */
+function caveSize(cat: Catalog, grower: Grower, name: string): [number, number] {
+  const parts = cavePieces(cat, grower, name);
+  if (!parts) return [0, 0];
+  return [Math.max(0, ...parts.map(([p, dx]) => dx + p.w)), Math.max(0, ...parts.map(([p, , dy]) => dy + p.h))];
+}
 
-  /** A story cave's size: a composite's extent, else its template's. */
-  private tempSize(name: string): [number, number] {
-    const grp = groupOf(this.cat, name);
-    if (grp) {
-      let w = 0;
-      let h = 0;
-      for (const [n, dx, dy] of grp.subs) {
-        const p = this.piece(n);
-        if (!p) return [0, 0];
-        w = Math.max(w, dx + p.w);
-        h = Math.max(h, dy + p.h);
-      }
-      return [w, h];
-    }
-    const p = this.piece(name);
-    return p ? [p.w, p.h] : [0, 0];
-  }
-
-  /**
-   * The engine, the free-rect fit: grows the seed (cells) toward the raw rect's room and places it to contain the
-   * point; mode 1 centred (random with a story cave), mode 4 the point clamped into the band.
-   */
-  private fit(minX: number, minY: number, maxX: number, maxY: number, pt: { x: number; y: number; w: number; h: number }, mode: number, utemp: boolean): boolean {
-    const rw = maxX - minX;
-    const rh = maxY - minY;
-    if (rw <= 0 || rh <= 0) return false;
-    const tw = Math.min(rw, Math.max(16, pt.w + 8));
-    const th = Math.min(rh, Math.max(8, pt.h));
-    while (pt.w < tw && pt.w < 24) pt.w++;
-    if (pt.w < tw) pt.w += this.next(tw - pt.w);
-    while (pt.h < th && pt.h < 8) pt.h++;
-    if (pt.h < th) pt.h += this.next(th - pt.h);
-    const xMin = Math.max(minX, pt.x - pt.w + 1);
-    let xMax = Math.min(pt.x, maxX - pt.w);
-    const yMin = Math.max(minY, pt.y - pt.h + 1);
-    let yMax = Math.min(pt.y, maxY - pt.h);
-    if (xMax < xMin) xMax = xMin;
-    if (yMax < yMin) yMax = yMin;
-    if (mode === 4) (pt.x = Math.min(xMax, Math.max(xMin, pt.x))), (pt.y = Math.min(yMax, Math.max(yMin, pt.y)));
-    else if (utemp) (pt.x = xMin + this.next(xMax - xMin + 1)), (pt.y = yMin + this.next(yMax - yMin + 1));
-    else (pt.x = Math.trunc((xMax - xMin) / 2) + xMin), (pt.y = Math.trunc((yMax - yMin) / 2) + yMin);
+/** The un-grown cells round a scan cell, widened a cell a side at a time (left, up, down, right) while all free. */
+function freeAround(g: Growth, cx: number, cy: number): Cells {
+  const r = { x: cx, y: cy, w: 1, h: 1 };
+  if (grown(g, cx, cy)) return r;
+  const clear = (x: number, y: number, w: number, h: number) => {
+    for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) if (grown(g, xx, yy)) return false;
     return true;
+  };
+  const sides = [
+    { open: true, ok: () => clear(r.x - 1, r.y, 1, r.h), grow: () => (r.x--, r.w++) },
+    { open: true, ok: () => clear(r.x, r.y - 1, r.w, 1), grow: () => (r.y--, r.h++) },
+    { open: true, ok: () => clear(r.x, r.y + r.h, r.w, 1), grow: () => r.h++ },
+    { open: true, ok: () => clear(r.x + r.w, r.y, 1, r.h), grow: () => r.w++ },
+  ];
+  for (let round = 0; round < 4096 && sides.some((s) => s.open); round++)
+    for (const s of sides) if (s.open) s.ok() ? s.grow() : (s.open = false);
+  return r;
+}
+
+/**
+ * The story cave a generation brings, if any: the candidates not used yet and deep enough, each weighed (how far into
+ * its depth band the row is; a `-nonrelevant` cave its own number; one without a band 0.8; a `-zoneborder` cave past
+ * its band 1.1 and alone), heaviest first; the first whose dice fall right and that fits the free cells (an
+ * `-exclusive` cave also its stone's rows the map across). Its seed size in cells, or none.
+ */
+function pickCave(cat: Catalog, g: Growth, dice: Dice, grower: Grower, free: Cells, cx: number, cy: number, base: number): { name: string; w: number; h: number } | null {
+  const row = cy * MAP.res - base;
+  let cands: [CatTemp, number][] = [];
+  for (const t of cat.temps) {
+    if (g.used.includes(t.name)) continue;
+    const lo = Math.min(t.lo, t.hi + 1);
+    const hi = Math.max(t.lo, t.hi + 1);
+    if (row < lo) continue;
+    if (t.mindist && t.mindist[1] > 0 && !g.used.includes(t.mindist[0])) continue;
+    if (t.middist && Math.abs(cx - CW / 2) * MAP.res < t.middist) continue;
+    const band = hi - lo >= 1;
+    const weight = !band ? 0.8 : t.nonrelevant ? t.nonrelevant : (row - lo + 1) / (hi - lo);
+    if (band && !t.nonrelevant && weight >= 1 && t.zoneborder) {
+      cands = [[t, 1.1]];
+      break;
+    }
+    cands.push([t, weight]);
   }
-
-  /** sm_get_level_info (the engine): the raw free rect, the story cave's pick, the rect fitted around the scan cell. */
-  levelInfo(cx: number, cy: number): { x: number; y: number; w: number; h: number; utemp: string } {
-    const g = this.g;
-    let rx = cx;
-    let ry = cy;
-    let rw = 1;
-    let rh = 1;
-    const ok0 = !grown(g, cx, cy);
-    const free = (sx: number, sy: number, sw: number, sh: number) => {
-      for (let y = sy; y < sy + sh; y++) for (let x = sx; x < sx + sw; x++) if (grown(g, x, y)) return false;
-      return true;
-    };
-    let gl = ok0;
-    let gu = ok0;
-    let gd = ok0;
-    let gr = ok0;
-    for (let guard = 0; (gl || gu || gd || gr) && guard < 4096; guard++) {
-      if (gl) free(rx - 1, ry, 1, rh) ? (rx--, rw++) : (gl = false);
-      if (gu) free(rx, ry - 1, rw, 1) ? (ry--, rh++) : (gu = false);
-      if (gd) free(rx, ry + rh, rw, 1) ? rh++ : (gd = false);
-      if (gr) free(rx + rw, ry, 1, rh) ? rw++ : (gr = false);
-    }
-    // The story cave (candidates in registration order: used ones out, too shallow ones out, the dice, the fit).
-    this.utemp = "";
-    const wy = cy * MAP.res - this.zone.base;
-    let seedW = 1;
-    let seedH = 1;
-    if (ok0) {
-      // The candidates with their weights (the engine): a cave in its band weighs how far through the band the row
-      // is, a `-nonrelevant` one its own number, one without a band 0.8; a `-zoneborder` cave whose band is past weighs
-      // 1.1 and stands alone.
-      let cands: [CatTemp, number][] = [];
-      for (const t of this.cat.temps) {
-        if (g.used.includes(t.name)) continue;
-        const lo = Math.min(t.lo, t.hi + 1);
-        const hi = Math.max(t.lo, t.hi + 1);
-        if (wy < lo) continue;
-        if (t.mindist && t.mindist[1] > 0 && !g.used.includes(t.mindist[0])) continue;
-        if (t.middist && Math.abs(cx - CW / 2) * MAP.res < t.middist) continue;
-        let weight = 0.8;
-        if (hi - lo >= 1) {
-          if (t.nonrelevant) weight = t.nonrelevant;
-          else {
-            weight = (wy - lo + 1) / (hi - lo);
-            if (weight >= 1 && t.zoneborder) {
-              cands = [[t, 1.1]];
-              break;
-            }
-          }
-        }
-        cands.push([t, weight]);
-      }
-      // Heaviest first (the engine's own quicksort: its order among equals is kept), then each its dice,
-      // an `-exclusive` cave its free rows, and the fit.
-      sortByWeight(cands, 0, cands.length - 1);
-      for (const [t, weight] of cands) {
-        if (weight < this.w.rand()) continue;
-        const [tw, th] = this.tempSize(t.name);
-        const sW = tw > 0 ? cellOf(tw + 8) + 1 : 1;
-        const sH = th > 0 ? cellOf(th + 8) + 1 : 1;
-        if (t.exclusive) {
-          // The rows of the piece `-stoneidx` names (else the cave's own), from the scan cell's row, free over the
-          // map's whole width less 8 cells a side: where `sm_draw_stone -exlimit` will lay its stone.
-          const sub = t.stoneidx !== undefined ? groupOf(this.cat, t.name)?.subs[t.stoneidx] : undefined;
-          const sp = sub ? this.piece(sub[0]) : undefined;
-          const row = cy + (sub && sp ? cellOf(sub[2]) : 0);
-          const rows = cellOf(sub && sp ? sp.h : th) + 1;
-          if (!free(8, row, CW - 16, rows)) continue;
-        }
-        if (sW > rw || sH > rh) continue;
-        this.utemp = t.name;
-        seedW = sW;
-        seedH = sH;
-        break;
-      }
-    }
-    this.raw = { x: rx, y: ry, w: rw, h: rh };
-    this.scanX = cx;
-    this.scanY = cy;
-    const pt = { x: cx, y: cy, w: seedW, h: seedH };
-    if (ok0) this.fit(rx, ry, rx + rw, ry + rh, pt, 1, !!this.utemp);
-    this.rect = pt;
-    return { ...pt, utemp: this.utemp };
+  sortByWeight(cands, 0, cands.length - 1);
+  for (const [t, weight] of cands) {
+    if (weight < dice.chance()) continue;
+    const [tw, th] = caveSize(cat, grower, t.name);
+    const cells = (v: number) => (v > 0 ? cellOf(v + 8) + 1 : 1);
+    if (t.exclusive && !stoneRowsFree(cat, g, grower, t, cy, th)) continue;
+    if (cells(tw) > free.w || cells(th) > free.h) continue;
+    return { name: t.name, w: cells(tw), h: cells(th) };
   }
+  return null;
+}
 
-  /** The engine: a piece at a world tile, 4-aligned, 8 inside the map, over no stamped template. */
-  private probe(p: Piece, wx: number, wy: number): boolean {
-    if ((wx | wy) & 3) return false;
-    if (wx < 8 || wy < 8 + (this.g.off ?? 0) || wx + p.w >= this.map.w - 8 || wy + p.h >= this.map.h + (this.g.off ?? 0) - 8) return false;
-    for (const [x, y, w, h] of this.g.tpl) if (wx < x + w && x < wx + p.w && wy < y + h && y < wy + p.h) return false;
-    return true;
+/** An `-exclusive` cave's stone: the rows of its `-stoneidx` piece (else its own) from the scan row, free the map across less 8 cells a side. */
+function stoneRowsFree(cat: Catalog, g: Growth, grower: Grower, t: CatTemp, cy: number, th: number): boolean {
+  const sub = t.stoneidx !== undefined ? groupOf(cat, t.name)?.subs[t.stoneidx] : undefined;
+  const sp = sub ? grower.piece(sub[0]) : undefined;
+  const top = cy + (sub && sp ? cellOf(sub[2]) : 0);
+  const rows = cellOf(sub && sp ? sp.h : th) + 1;
+  for (let y = top; y < top + rows; y++) for (let x = 8; x < CW - 8; x++) if (grown(g, x, y)) return false;
+  return true;
+}
+
+/**
+ * A rect of `want` cells grown toward the room's size (at least 24 × 8 where there is room, then a random share of
+ * the rest, at most 8 wider than wanted) and set so it holds `at`: centred, random for a story cave, or (`clampTo`)
+ * with `at` pulled inside. Null without room.
+ */
+function fitRect(dice: Dice, room: { x0: number; y0: number; x1: number; y1: number }, at: [number, number], want: [number, number], how: "centre" | "random" | "clamp"): Cells | null {
+  const rw = room.x1 - room.x0;
+  const rh = room.y1 - room.y0;
+  if (rw <= 0 || rh <= 0) return null;
+  const grow = (v: number, cap: number, floor: number) => {
+    const n = Math.max(v, Math.min(cap, floor));
+    return n < cap ? n + dice.below(cap - n) : n;
+  };
+  const w = grow(want[0], Math.min(rw, Math.max(16, want[0] + 8)), 24);
+  const h = grow(want[1], Math.min(rh, Math.max(8, want[1])), 8);
+  const span = (lo: number, hi: number, p: number, size: number): [number, number] => {
+    const a = Math.max(lo, p - size + 1);
+    return [a, Math.max(a, Math.min(p, hi - size))];
+  };
+  const [xa, xb] = span(room.x0, room.x1, at[0], w);
+  const [ya, yb] = span(room.y0, room.y1, at[1], h);
+  const place = (a: number, b: number, p: number) => (how === "clamp" ? Math.min(b, Math.max(a, p)) : how === "random" ? a + dice.below(b - a + 1) : Math.trunc((b - a) / 2) + a);
+  const x = place(xa, xb, at[0]);
+  const y = place(ya, yb, at[1]);
+  return { x, y, w, h };
+}
+
+/** The free cells round a scan cell, the story cave it may bring, and the rect fitted for it. */
+function frameAt(cat: Catalog, g: Growth, dice: Dice, grower: Grower, cx: number, cy: number, base: number): Frame {
+  const free = freeAround(g, cx, cy);
+  if (grown(g, cx, cy)) return { free, scan: [cx, cy], rect: { x: cx, y: cy, w: 1, h: 1 }, cave: "" };
+  const cave = pickCave(cat, g, dice, grower, free, cx, cy, base);
+  const room = { x0: free.x, y0: free.y, x1: free.x + free.w, y1: free.y + free.h };
+  const rect = fitRect(dice, room, [cx, cy], cave ? [cave.w, cave.h] : [1, 1], cave ? "random" : "centre")!;
+  return { free, scan: [cx, cy], rect, cave: cave?.name ?? "" };
+}
+
+/** The dig's direction bits (latch.dir: 1 up, 2 down, 4 left, 8 right) as a door side and a step in tiles. */
+const DIG: Record<number, { side: number; step: [number, number] }> = {
+  1: { side: 1, step: [0, -4] },
+  2: { side: 3, step: [0, 4] },
+  4: { side: 0, step: [-4, 0] },
+  8: { side: 2, step: [4, 0] },
+};
+
+/** A 4 × 4 of the pool with its one door on `side`, or (down through) a left-right corridor; at random. */
+function startPiece(grower: Grower, dice: Dice, side: number, through: boolean): Piece | null {
+  const lr = (p: Piece) => p.d.length === 2 && new Set(p.d.map((d) => d[2])).size === 2 && p.d.every((d) => d[2] === 0 || d[2] === 2);
+  const c = grower.pool.filter((p) => p.w === 4 && p.h === 4 && (through ? lr(p) : p.d.length === 1 && p.d[0][2] === side));
+  return c.length ? c[(dice.roll() * c.length) >> 15] : null;
+}
+
+/**
+ * Where the start piece goes: one cell past the breakthrough in the dig's direction, walked on up to 4 cells until
+ * one fits; the breakthrough's cell must still be planned tunnel.
+ */
+function anchorStart(g: Growth, w: World, dice: Dice, grower: Grower): { x: number; y: number; p: Piece; at: [number, number]; dir: number } | null {
+  const l = g.latch;
+  const dig = l ? DIG[l.dir] : undefined;
+  if (!l || !dig) return null;
+  const at: [number, number] = [l.x & ~3, l.y & ~3];
+  for (let k = 1; k <= 4; k++) {
+    if (!w.tunnel(at[0] + 2, at[1] + 2)) return null;
+    const p = startPiece(grower, dice, dig.side, l.dir === 2);
+    if (!p) return null;
+    const x = at[0] + dig.step[0] * k;
+    const y = at[1] + dig.step[1] * k;
+    if (dice.fits(p, x, y)) return { x, y, p, at, dir: l.dir };
   }
+  return null;
+}
 
-  /** The engine: the start piece, a 4 × 4 of the pool with one door facing on (down through: left and right). */
-  private startPiece(side: number, through: boolean): Piece | null {
-    const c = this.pool.filter((p) => p.w === 4 && p.h === 4 && (through ? p.d.length === 2 && ((p.d[0][2] === 0 && p.d[1][2] === 2) || (p.d[0][2] === 2 && p.d[1][2] === 0)) : p.d.length === 1 && p.d[0][2] === side));
-    return c.length ? c[(this.r15() * c.length) >> 15] : null;
+/**
+ * A story cave's rect, set again once the start is known: big enough for the cave and the walk to it, cut to the free
+ * cells on the far side of the scan cell; going up or down, its door's column put at the scan cell.
+ */
+function aimRect(cat: Catalog, dice: Dice, grower: Grower, f: Frame, start: NonNullable<ReturnType<typeof anchorStart>>): Cells | null {
+  const [utW, utH] = caveSize(cat, grower, f.cave);
+  if (utW <= 0 || utH <= 0) return f.rect;
+  const [cX, cY] = f.scan;
+  const dir = start.dir;
+  const walk = Math.abs(start.y - start.at[1]) + 4 + Math.abs(start.x - start.at[0]);
+  const sideways = dir === 4 || dir === 8;
+  const room = { x0: f.free.x, y0: f.free.y, x1: f.free.x + f.free.w, y1: f.free.y + f.free.h };
+  // The room on the dig's far side only (going down or right, the near part cut off and the far end with it).
+  if (dir === 1) room.y1 = Math.min(room.y1, cY);
+  else if (dir === 4) room.x1 = Math.min(room.x1, cX);
+  else if (dir === 2 && cY > room.y0) (room.y1 -= cY - room.y0), (room.y0 = cY);
+  else if (dir === 8 && cX > room.x0) (room.x1 -= cX - room.x0), (room.x0 = cX);
+  const want: [number, number] = [cellOf(utW + (sideways ? walk : 0) + 8) + 1, cellOf(utH + (sideways ? 0 : walk) + 8) + 1];
+  let at: [number, number] = [cX, cY];
+  if (!sideways) {
+    const grp = groupOf(cat, f.cave);
+    const first = cat.temps.find((t) => t.name === f.cave)?.digconnect?.[0] ?? 0;
+    const doorX = grp ? (grp.subs[first] ?? grp.subs[0])[1] : 0;
+    const wc = cellOf(utW);
+    const left = doorX < 5;
+    const right = !left && utW <= doorX;
+    const hint = left ? cX + 2 : right ? cX - wc - 2 : cX - cellOf(doorX);
+    at = [Math.min(Math.max(room.x0, Math.min(hint, room.x1 - wc)), cX), cY];
   }
+  return fitRect(dice, room, at, want, sideways ? "random" : "clamp");
+}
 
-  /**
-   * lg_set_starttemplatepro (the engine): the start piece one cell past the breakthrough (the pre-step), walked on
-   * up to 4 cells; with a story cave the rect re-placed to run on in the dig's direction (the engine) and the cave
-   * placed away from the breakthrough, its pieces forced, a corridor to the start piece.
-   */
-  startTemplatePro(info: { x: number; y: number; w: number; h: number; utemp: string }): { x: number; y: number; w: number; h: number; utemp: string } {
-    const latch = this.g.latch;
-    this.forced = [];
-    this.connections = [];
-    this.reserved = [];
-    const dir = latch?.dir ?? 0;
-    const side = dir === 1 ? 1 : dir === 2 ? 3 : dir === 4 ? 0 : dir === 8 ? 2 : -1;
-    const through = dir === 2;
-    const stepX = dir === 4 ? -4 : dir === 8 ? 4 : 0;
-    const stepY = dir === 1 ? -4 : dir === 2 ? 4 : 0;
-    let anchored: { x: number; y: number; p: Piece } | null = null;
-    if (latch && side >= 0) {
-      const lx = latch.x & ~3;
-      const ly = latch.y & ~3;
-      let wx = lx + stepX;
-      let wy = ly + stepY;
-      for (let k = 0; k < 4 && !anchored; k++) {
-        // The latch cell's centre must stay planned (a miss fails every step alike: "nodigmark").
-        if (!this.w.tunnel(lx + 2, ly + 2)) break;
-        const p = this.startPiece(side, through);
-        if (!p) break;
-        if (this.probe(p, wx, wy)) anchored = { x: wx, y: wy, p };
-        wx += stepX;
-        wy += stepY;
-      }
-    }
-    if (!anchored || !latch) return (this.utemp = ""), { ...this.rect, utemp: "nodigmark" };
-    const lx = latch.x & ~3;
-    const ly = latch.y & ~3;
-    // The engine: a story cave's rect sized for it and the walk, its dig side at the scan cell.
-    if (this.utemp && this.raw.w > 0 && this.raw.h > 0) {
-      const [utW, utH] = this.tempSize(this.utemp);
-      if (utW > 0 && utH > 0) {
-        const cX = this.scanX;
-        const cY = this.scanY;
-        const dist = Math.abs(anchored.y - ly) + 4 + Math.abs(anchored.x - lx);
-        let minX = this.raw.x;
-        let minY = this.raw.y;
-        let maxX = this.raw.x + this.raw.w;
-        let maxY = this.raw.y + this.raw.h;
-        if (dir === 1) maxY = Math.min(maxY, cY);
-        else if (dir === 2) {
-          const d = cY - minY;
-          if (d > 0) (maxY -= d), (minY = cY);
-        } else if (dir === 4) maxX = Math.min(maxX, cX);
-        else if (dir === 8) {
-          const d = cX - minX;
-          if (d > 0) (maxX -= d), (minX = cX);
-        }
-        const pt = { x: cX, y: cY, w: cellOf(utW + (dir === 4 || dir === 8 ? dist : 0) + 8) + 1, h: cellOf(utH + (dir === 1 || dir === 2 ? dist : 0) + 8) + 1 };
-        let mode = 1;
-        if (dir === 1 || dir === 2) {
-          // The engine / the engine: up or down, the cave's connect door's column at the scan cell.
-          const utWc = cellOf(utW);
-          const grp = groupOf(this.cat, this.utemp);
-          const t = this.cat.temps.find((x) => x.name === this.utemp);
-          const a = t?.digconnect?.[0] ?? 0;
-          const doorX = grp ? (grp.subs[a] ?? grp.subs[0])[1] : 0;
-          const utDir = doorX < 5 ? 3 : utW <= doorX ? 2 : 1;
-          let hint = utDir === 1 ? cX - cellOf(doorX) : utDir === 2 ? cX - utWc - 2 : cX + 2;
-          if (maxX - utWc < hint) hint = maxX - utWc;
-          if (hint < minX) hint = minX;
-          pt.x = Math.min(hint, cX);
-          mode = 4;
-        }
-        if (this.fit(minX, minY, maxX, maxY, pt, mode, true)) this.rect = pt;
-        else (this.rect = { x: cX, y: cY, w: 1, h: 1 }), (this.utemp = "");
-      }
-    }
-    const R = this.rect;
-    this.setArea(R.x * 4, R.y * 4, (R.x + R.w) * 4, (R.y + R.h) * 4);
-    // The near-border swap (:261-273): a start piece near the rect's side edge gets the single onward door.
-    let piece = anchored.p;
-    const walkedX = stepX ? Math.abs(anchored.x - lx) + 4 : 0;
-    const relX = lx - R.x * 4 + walkedX;
-    if (R.w > 0 && (relX < 5 || relX >= R.w * 4 - 4)) piece = this.startPiece(through ? 3 : side, false) ?? piece;
-    this.forced.push([piece.n, anchored.x - R.x * 4, anchored.y - R.y * 4]);
-    // The story cave away from the breakthrough: up to 4 random spots off the dig side (:281-503).
-    if (this.utemp) {
-      const grp = groupOf(this.cat, this.utemp);
-      const entries: [string, number, number][] = grp ? grp.subs : this.piece(this.utemp) ? [[this.utemp, 0, 0]] : [];
-      let extW = 0;
-      let extH = 0;
-      for (const [n, dx, dy] of entries) {
-        const p = this.piece(n);
-        if (!p) {
-          extW = -1;
-          break;
-        }
-        extW = Math.max(extW, dx + p.w);
-        extH = Math.max(extH, dy + p.h);
-      }
-      const areaW = R.w * 4;
-      const areaH = R.h * 4;
-      if (entries.length && extW > 0) {
-        let minX = 4;
-        let maxX = areaW - extW - 4;
-        let minY = 4;
-        let maxY = areaH - extH - 4;
-        const wD = stepX ? Math.abs(anchored.x - lx) + 4 : 0;
-        const hD = stepY ? Math.abs(anchored.y - ly) + 4 : 0;
-        if (dir === 1) maxY -= 4 + hD;
-        else if (dir === 2) minY += hD + 4;
-        else if (dir === 4) maxX -= 4 + wD;
-        else if (dir === 8) minX = wD + 8;
-        minX = (minX + 3) & ~3;
-        minY = (minY + 3) & ~3;
-        for (let k = 0; k < 4 && minX <= maxX && minY <= maxY; k++) {
-          const px = minX + this.next(Math.trunc((maxX - minX) / 4) + 1) * 4;
-          const py = minY + this.next(Math.trunc((maxY - minY) / 4) + 1) * 4;
-          if (!entries.every(([n, dx, dy]) => this.probe(this.piece(n)!, R.x * 4 + px + dx, R.y * 4 + py + dy))) continue;
-          const rec = this.forced.length;
-          for (const [n, dx, dy] of entries) this.forced.push([n, px + dx, py + dy]);
-          this.connections.push({ src: 0, dst: rec });
-          for (const [x0, y0, x1, y1, type] of grp?.mat ?? []) if (type === 0) this.reserved.push([px + x0, py + y0, px + x1, py + y1]);
-          break;
-        }
-        // Not placed (it doesn't fit this rect): it waits for a later, bigger one; the name stays (the ring pieces
-        // stay out of this generation's pool, as the native's record keeps it).
-      }
-    }
-    return { ...R, utemp: this.utemp };
+/**
+ * The run a generation asks for (lg_set_starttemplatepro): the start piece forced (near the rect's side edge the
+ * one-door kind), the story cave forced at up to 4 random spots off the dig's side with a way to the start and its
+ * courtyards kept free. Null: no dig mark to grow from.
+ */
+function startJob(cat: Catalog, g: Growth, w: World, dice: Dice, grower: Grower, f: Frame): { job: Job; rect: Cells; cave: string } | null {
+  const start = anchorStart(g, w, dice, grower);
+  if (!start) return null;
+  let rect = f.rect;
+  let cave = f.cave;
+  if (cave && f.free.w > 0 && f.free.h > 0) {
+    const aimed = aimRect(cat, dice, grower, f, start);
+    if (aimed) rect = aimed;
+    else (rect = { x: f.scan[0], y: f.scan[1], w: 1, h: 1 }), (cave = "");
   }
-
-  private setArea(x0: number, y0: number, x1: number, y1: number) {
-    this.area = { x0, y0, x1, y1 };
+  const ox = rect.x * 4;
+  const oy = rect.y * 4;
+  const job: Job = { area: { x0: ox, y0: oy, x1: (rect.x + rect.w) * 4, y1: (rect.y + rect.h) * 4 }, forced: [], ways: [], courts: [], share: { least: 0, opt: 0.1, max: 1 } };
+  const { side, step } = DIG[start.dir];
+  const walkedX = step[0] ? Math.abs(start.x - start.at[0]) + 4 : 0;
+  const walkedY = step[1] ? Math.abs(start.y - start.at[1]) + 4 : 0;
+  const edge = start.at[0] - ox + walkedX;
+  const nearEdge = rect.w > 0 && (edge < 5 || edge >= rect.w * 4 - 4);
+  const piece = (nearEdge && startPiece(grower, dice, start.dir === 2 ? 3 : side, false)) || start.p;
+  job.forced.push([piece.n, start.x - ox, start.y - oy]);
+  const parts = cave ? cavePieces(cat, grower, cave) : null;
+  if (parts?.length) {
+    const extW = Math.max(...parts.map(([p, dx]) => dx + p.w));
+    const extH = Math.max(...parts.map(([p, , dy]) => dy + p.h));
+    // The room for its corner: 4 in from the area's edges, and off the side the dig comes from.
+    const lim = { x0: 4, y0: 4, x1: rect.w * 4 - extW - 4, y1: rect.h * 4 - extH - 4 };
+    if (start.dir === 1) lim.y1 -= 4 + walkedY;
+    else if (start.dir === 2) lim.y0 += walkedY + 4;
+    else if (start.dir === 4) lim.x1 -= 4 + walkedX;
+    else if (start.dir === 8) lim.x0 = walkedX + 8;
+    lim.x0 = (lim.x0 + 3) & ~3;
+    lim.y0 = (lim.y0 + 3) & ~3;
+    for (let k = 0; k < 4 && lim.x0 <= lim.x1 && lim.y0 <= lim.y1; k++) {
+      const px = lim.x0 + dice.below(Math.trunc((lim.x1 - lim.x0) / 4) + 1) * 4;
+      const py = lim.y0 + dice.below(Math.trunc((lim.y1 - lim.y0) / 4) + 1) * 4;
+      if (!parts.every(([p, dx, dy]) => dice.fits(p, ox + px + dx, oy + py + dy))) continue;
+      job.ways.push({ src: 0, dst: job.forced.length });
+      for (const [p, dx, dy] of parts) job.forced.push([p.n, px + dx, py + dy]);
+      for (const [x0, y0, x1, y1, type] of groupOf(cat, cave)?.mat ?? []) if (type === 0) job.courts.push([px + x0, py + y0, px + x1, py + y1]);
+      break;
+    }
+    // Not placed (no room in this rect): it waits for a later, bigger one; its ring pieces stay out of this run's pool.
   }
-
-  /**
-   * A whole map's run (multiplayer.tcl: `lg_set_templateratio 0 $TempRatio 1.0`, `lg_set_area 16 16 W-16 H-16`, each
-   * of the map's templates `lg_add_preset` at its place in the area, `lg_start`): the presets forced, then grown from
-   * their open doors until every door is mated or capped.
-   */
-  presets(forced: [string, number, number][], area: { x0: number; y0: number; x1: number; y1: number }, opt: number) {
-    this.forced = forced;
-    this.connections = [];
-    this.reserved = [];
-    this.ratio = { a: 0, opt, max: 1 };
-    this.setArea(area.x0, area.y0, area.x1, area.y1);
-  }
-
-  /** lg_start (the engine): forced pieces, corridors, courtyards kept clear, then grow from the frontier's head door until it closes. */
-  start(): [string, number, number][] {
-    for (const p of this.pieces.values()) p.placed = 0;
-    this.aw = Math.max(0, this.area.x1 - this.area.x0);
-    this.ah = Math.max(0, this.area.y1 - this.area.y0);
-    this.placedList = [];
-    this.frontier = [];
-    this.objPieces = [];
-    this.objPlaced.clear();
-    this.buckets = null;
-    this.varAccum = 0;
-    if (this.aw < 4 || this.ah < 4 || !this.pool.length) return (this.fail = `area ${this.aw}x${this.ah}`), [];
-    this.grid = new Int32Array(this.aw * this.ah);
-    this.filled = 0;
-    this.seedState = -1;
-    let anyForced = false;
-    for (const [n, gx, gy] of this.forced) {
-      const p = this.piece(n);
-      if (!p || !this.forcePlace(p, gx, gy)) return (this.fail = `forced ${n} unplaceable at ${gx},${gy}`), this.failed();
-      anyForced = true;
-    }
-    for (const c of this.connections) this.route(c);
-    for (const [x0, y0, x1, y1] of this.reserved)
-      for (let y = Math.max(0, y0); y < Math.min(this.ah, y1); y++) for (let x = Math.max(0, x0); x < Math.min(this.aw, x1); x++) this.grid[y * this.aw + x] = 1;
-    let ok = true;
-    do {
-      if (!this.seedOrAdvance(anyForced)) return (this.fail = "no seed"), this.failed();
-      ok = true;
-      for (let guard = 0; this.frontier.length && guard < 8192; guard++) {
-        const P = this.frontier[0];
-        const costs = this.pool.map((p) => [this.cost(p, P), p] as const).sort((a, b) => a[0] - b[0]);
-        ok = false;
-        for (const [, p] of costs) {
-          for (const [lx, ly, d] of p.d) {
-            if (((d - P.dir) & 3) !== 2) continue;
-            if (this.tryPlace(p, P.x - lx, P.y - ly, MARGIN, 0, false)) {
-              ok = true;
-              break;
-            }
-          }
-          if (ok) break;
-        }
-        if (!ok) break;
-      }
-    } while (this.filled / (this.aw * this.ah) < this.ratio.a && ok);
-    if (!ok) return (this.fail = `closure failed (${this.frontier.length} open doors, ${this.placedList.length} placed)`), this.failed();
-    this.prune();
-    return this.placedList.map(({ p, x, y }) => [p.n, this.area.x0 + x, this.area.y0 + y]);
-  }
-
-  private failed(): [string, number, number][] {
-    this.placedList = [];
-    return [];
-  }
-
-  /** The engine: a forced start needs no seed; else the first 4 × 4 two-door piece at up to 16 random spots. */
-  private seedOrAdvance(anyForced: boolean): boolean {
-    if (this.seedState === -1 && anyForced) return (this.seedState = -2), true;
-    const seed = this.pool.find((p) => p.w === 4 && p.h === 4 && p.d.length === 2) ?? this.pool[0];
-    if (!seed) return false;
-    const spanX = this.aw - seed.w - 4;
-    const spanY = this.ah - seed.h - 4;
-    if (spanX <= 0 || spanY <= 0) return false;
-    const tries = Math.min(16, ((spanX >> 2) * spanY) >> 2);
-    for (let t = 0; t < Math.max(1, tries); t++) {
-      const x = ((this.r15() % spanX) & ~3) + 4;
-      const y = ((this.r15() % spanY) & ~3) + 4;
-      if (this.tryPlace(seed, x, y, 0, 0, false)) return (this.seedState = -2), true;
-    }
-    return false;
-  }
-
-  /** The engine: a door at a spot already open is mated (removed), else opened. */
-  private mergeEdges(p: Piece, dx: number, dy: number) {
-    for (const [lx, ly, dir] of p.d) {
-      const x = lx + dx;
-      const y = ly + dy;
-      const i = this.frontier.findIndex((f) => f.x === x && f.y === y);
-      if (i >= 0) {
-        this.frontier[i] = this.frontier[this.frontier.length - 1];
-        this.frontier.pop();
-      } else this.frontier.push({ x, y, dir });
-    }
-  }
-
-  /** The engine: every open door 2 inside the area, with a free diagonal cell (not buried). */
-  private validate(): boolean {
-    const { aw, ah, grid } = this;
-    for (const d of this.frontier) {
-      if (d.x < 2 || d.y < 2 || d.x > aw - 2 || d.y > ah - 2) return false;
-      if (grid[(d.y - 1) * aw + d.x - 1] && grid[(d.y - 1) * aw + d.x] && grid[d.y * aw + d.x - 1] && grid[d.y * aw + d.x]) return false;
-    }
-    return true;
-  }
-
-  /** The engine: a piece at a grid spot, 4-aligned, on free cells, its doorless sides' margin kept, the doors valid. */
-  private tryPlace(p: Piece, gx: number, gy: number, margin: number, flag: number, skip: boolean): boolean {
-    const { aw, ah, grid } = this;
-    if ((gx | gy) & 3 || gx < 0 || gy < 0 || gx + p.w > aw || gy + p.h > ah) return false;
-    margin &= ~3;
-    for (let y = gy; y < gy + p.h; y++) for (let x = gx; x < gx + p.w; x++) if (grid[y * aw + x]) return false;
-    if (!skip) this.mergeEdges(p, gx, gy);
-    const f = p.sides;
-    const y0 = f & 1 ? gy : Math.max(0, gy - margin);
-    const y1 = f & 4 ? gy + p.h : Math.min(ah, gy + p.h + margin);
-    const x0 = f & 8 ? gx : Math.max(0, gx - margin);
-    const x1 = f & 2 ? gx + p.w : Math.min(aw, gx + p.w + margin);
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) grid[y * aw + x] |= 0x80;
-    if (skip || this.validate()) {
-      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) grid[y * aw + x] = 2;
-      this.filled += p.w * p.h;
-      for (const [k, v] of Object.entries(p.oc ?? {})) this.objPlaced.set(k, (this.objPlaced.get(k) ?? 0) + v);
-      p.placed++;
-      this.placedList.push({ p, x: gx, y: gy, flag });
-      if (p.total) this.objPieces.push([gx, gy, p.w * p.h]);
-      return true;
-    }
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) grid[y * aw + x] &= 0x7f;
-    this.mergeEdges(p, gx, gy);
-    return false;
-  }
-
-  /** The engine: a forced piece, 8 inside the map, over no template, clamped to the area, its doors valid. */
-  private forcePlace(p: Piece, gx: number, gy: number): boolean {
-    const { aw, ah, grid } = this;
-    if ((gx | gy) & 3) return false;
-    const wx = this.area.x0 + gx;
-    const wy = this.area.y0 + gy;
-    if (wx < 8 || wy < 8 + (this.g.off ?? 0) || wx + p.w >= this.map.w - 8 || wy + p.h >= this.map.h + (this.g.off ?? 0) - 8) return false;
-    for (const [x, y, w, h] of this.g.tpl) if (wx < x + w && x < wx + p.w && wy < y + h && y < wy + p.h) return false;
-    const cx0 = Math.max(0, gx);
-    const cy0 = Math.max(0, gy);
-    const cx1 = Math.min(aw, gx + p.w);
-    const cy1 = Math.min(ah, gy + p.h);
-    for (let y = cy0; y < cy1; y++) for (let x = cx0; x < cx1; x++) if (grid[y * aw + x]) return false;
-    this.mergeEdges(p, gx, gy);
-    for (let y = cy0; y < cy1; y++) for (let x = cx0; x < cx1; x++) grid[y * aw + x] = 2;
-    if (!this.validate()) {
-      for (let y = cy0; y < cy1; y++) for (let x = cx0; x < cx1; x++) grid[y * aw + x] = 0;
-      this.mergeEdges(p, gx, gy);
-      return false;
-    }
-    this.filled += (cx1 - cx0) * (cy1 - cy0);
-    this.placedList.push({ p, x: gx, y: gy, flag: 1 });
-    return true;
-  }
-
-  /** The engine: lower is better; the size pull, the door count's band (1-door caps once 80 % full), object wants. */
-  private cost(p: Piece, P: Door): number {
-    for (const cls of this.cat.filter) {
-      const c = this.objCons.get(cls);
-      if (c && (this.objPlaced.get(cls) ?? 0) + (p.oc?.[cls] ?? 0) > c.max) return INT_MAX;
-    }
-    if (p.total) {
-      if ((this.g.emitted[p.n] ?? 0) > 0) return INT_MAX;
-      for (const [ox, oy, r] of this.objPieces) if (Math.abs(ox - P.x) * Math.abs(oy - P.y) < r * 1.5) return INT_MAX;
-    }
-    const total = this.aw * this.ah;
-    const progress = this.ratio.opt === 0 ? 1 : this.filled / total / this.ratio.opt;
-    if (p.w === 4 && p.h === 4) return 0x7ffffff9 + p.d.length;
-    const area = p.w * p.h;
-    let over = 1;
-    if (area && this.ratio.max) {
-      over = (this.filled + area) / total / this.ratio.max;
-      if (over > 1) return INT_MAX;
-    }
-    if ((p.lc ?? INT_MAX) <= p.placed) return INT_MAX;
-    const sizeTerm = Math.abs(20 - p.h - p.w) * (2 - progress);
-    const edges = p.d.length;
-    const band = progress < 0.3 ? Math.abs(3 - edges) : progress < 0.6 ? Math.abs(2.5 - edges) : progress < 0.8 ? Math.abs(2 - edges) : Math.abs(1 - edges) * 10;
-    let sum = 0;
-    let n = 0;
-    for (const cls of this.cat.filter) {
-      const c = this.objCons.get(cls);
-      if (!c || c.stride === -1) continue;
-      n++;
-      if (c.stride === 0) {
-        sum += 1.3;
-        continue;
-      }
-      const placed = this.objPlaced.get(cls) ?? 0;
-      const add = p.oc?.[cls] ?? 0;
-      const a1 = progress ? Math.abs(c.stride - placed / progress) : 0;
-      const a2 = Math.abs(c.stride - (placed + add) / over);
-      sum += (a2 - a1) / c.stride;
-    }
-    const objPressure = n === 0 ? 1 : Math.abs(sum / n + 1);
-    const { aw, ah, grid } = this;
-    if (p.tu === 1) {
-      if (P.dir !== 0 && P.dir !== 2) return INT_MAX;
-      if (P.y - 4 < 0 || P.y + 4 >= ah || P.x < 0 || P.x >= aw) return INT_MAX;
-      if (grid[(P.y - 4) * aw + P.x] || grid[(P.y + 4) * aw + P.x]) return 0x7ffffffe;
-    } else if (p.tu === 2) {
-      if (P.dir !== 1 && P.dir !== 3) return INT_MAX;
-      if (P.x - 4 < 0 || P.x + 4 >= aw || P.y < 0 || P.y >= ah) return INT_MAX;
-      if (grid[P.y * aw + P.x - 4] || grid[P.y * aw + P.x + 4]) return 0x7ffffffe;
-    }
-    const capTerm = (p.total ? Math.min(p.gc ?? INT_MAX, 5) : 5) * 200;
-    const repeat = p.placed * 250;
-    const jitter = this.r15() * (1 / 32768) * (1 - progress);
-    const cost = (2 * sizeTerm + band * 100 + capTerm + repeat + jitter + 0.5) * p.value * 100 * objPressure;
-    return cost >= INT_MAX ? INT_MAX - 8 : Math.round(cost);
-  }
-
-  // ---- the corridor to a story cave (the engine) ----
-
-  private blockFree(cx: number, cy: number): boolean {
-    const ox = cx - 2;
-    const oy = cy - 2;
-    if (ox < 0 || oy < 0 || ox + 4 > this.aw || oy + 4 > this.ah) return false;
-    for (let y = oy; y < oy + 4; y++) for (let x = ox; x < ox + 4; x++) if (this.grid[y * this.aw + x]) return false;
-    return true;
-  }
-
-  /** A start ↔ story cave connection: the first routable pair of open doors, nearest first; unroutable: left out. */
-  private route(c: { src: number; dst: number }) {
-    const s = this.placedList[c.src];
-    const d = this.placedList[c.dst];
-    if (!s || !d) return;
-    const open = (rec: { p: Piece; x: number; y: number }) => rec.p.d.map(([lx, ly, dir]) => ({ x: rec.x + lx, y: rec.y + ly, dir })).filter((o) => this.frontier.some((f) => f.x === o.x && f.y === o.y));
-    const src = open(s);
-    const dst = open(d);
-    if (!src.length || !dst.length) return;
-    const dcx = d.x + d.p.w / 2;
-    const dcy = d.y + d.p.h / 2;
-    src.sort((a, b) => (a.x - dcx) ** 2 + (a.y - dcy) ** 2 - ((b.x - dcx) ** 2 + (b.y - dcy) ** 2));
-    for (const a of src) {
-      dst.sort((u, v) => (u.x - a.x) ** 2 + (u.y - a.y) ** 2 - ((v.x - a.x) ** 2 + (v.y - a.y) ** 2));
-      for (const b of dst) if (this.routeBetween(a, b)) return;
-    }
-  }
-
-  private routeBetween(s: Door, d: Door): boolean {
-    const step = (o: Door): [number, number] => [o.x + (o.dir === 0 ? -2 : o.dir === 2 ? 2 : 0), o.y + (o.dir === 1 ? -2 : o.dir === 3 ? 2 : 0)];
-    const [sx, sy] = step(s);
-    const [dx, dy] = step(d);
-    if (!this.blockFree(sx, sy) || !this.blockFree(dx, dy)) return false;
-    // A BFS distance field from the destination's step-off over free 4 × 4 blocks, then down its gradient (N, S, W, E).
-    const key = (x: number, y: number) => y * 65536 + x;
-    const dist = new Map<number, number>([[key(dx, dy), 0]]);
-    const q: [number, number][] = [[dx, dy]];
-    for (let qi = 0; qi < q.length; qi++) {
-      const [x, y] = q[qi];
-      if (x === sx && y === sy) break;
-      for (const [ox, oy] of [[4, 0], [-4, 0], [0, 4], [0, -4]]) {
-        const nx = x + ox;
-        const ny = y + oy;
-        if (dist.has(key(nx, ny)) || !this.blockFree(nx, ny)) continue;
-        dist.set(key(nx, ny), dist.get(key(x, y))! + 1);
-        q.push([nx, ny]);
-      }
-    }
-    if (!dist.has(key(sx, sy))) return false;
-    const path: [number, number][] = [[sx, sy]];
-    for (let cur: [number, number] = [sx, sy], guard = 0; (cur[0] !== dx || cur[1] !== dy) && guard < 100000; guard++) {
-      let best: [number, number] | null = null;
-      let bd = dist.get(key(cur[0], cur[1]))!;
-      for (const [ox, oy] of [[0, -4], [0, 4], [-4, 0], [4, 0]]) {
-        const nd = dist.get(key(cur[0] + ox, cur[1] + oy));
-        if (nd !== undefined && nd < bd) (bd = nd), (best = [cur[0] + ox, cur[1] + oy]);
-      }
-      if (!best) return false;
-      cur = best;
-      path.push(cur);
-    }
-    const ext: [number, number][] = [[s.x, s.y], ...path, [d.x, d.y]];
-    const sideTo = (fx: number, fy: number, tx: number, ty: number) => (ty < fy ? 1 : ty > fy ? 3 : tx < fx ? 0 : 2);
-    const req = path.map((_, k) => (1 << sideTo(ext[k + 1][0], ext[k + 1][1], ext[k][0], ext[k][1])) | (1 << sideTo(ext[k + 1][0], ext[k + 1][1], ext[k + 2][0], ext[k + 2][1])));
-    // The variation pass (0x588ce1): now and then a side branch into free rock (K 32768, rate 0.25).
-    const opt = req.map((r, k) => {
-      this.varAccum += 0.25;
-      if (this.varAccum * 32768 <= this.r15()) return 0;
-      this.varAccum = 0;
-      const sel = ((this.r15() & 3) + (this.r15() & 3)) >> 1;
-      const [dir, bit] = [[0, 1], [1, 2], [3, 8], [2, 4]][sel] ?? [0, 1];
-      if (r & bit) return 0;
-      let [ox, oy] = ext[k + 1];
-      if (dir === 0) ox -= 4;
-      else if (dir === 1) oy -= 4;
-      else if (dir === 2) ox += 4;
-      else oy += 4;
-      if (!this.blockFree(ox, oy)) return 0;
-      if (this.frontier.some((f) => (f.x & ~3) === (ox & ~3) && (f.y & ~3) === (oy & ~3))) return 0;
-      return bit;
-    });
-    if (!this.buckets) {
-      this.buckets = new Map();
-      for (const p of this.pool) {
-        if (p.w !== 4 || p.h !== 4 || !p.d.length) continue;
-        let m = 0;
-        for (const [, , dir] of p.d) m |= 1 << dir;
-        if (!this.buckets.has(m)) this.buckets.set(m, []);
-        this.buckets.get(m)!.push(p);
-      }
-    }
-    const pick = (mask: number) => {
-      const b = this.buckets!.get(mask);
-      return b?.length ? b[this.r15() % b.length] : null;
-    };
-    // Every other open door that opens into a block of the way is met there too: a composite's two pieces may open into
-    // one block (the dragon mother's cave: its right door and the shaft piece's top door), and a way's piece that
-    // left one of them open faced it with rock no closure could mate (it failed every generation, so the lava world's
-    // story caves never grew). The piece's side facing the door: a door pointing left, right, up, down is met by a
-    // right, left, bottom, top door (bits 4, 1, 8, 2).
-    const facing = (bx: number, by: number) =>
-      this.frontier.reduce((m, f) => {
-        const [ox, oy] = f.dir === 0 ? [f.x - 4, f.y - 2] : f.dir === 2 ? [f.x, f.y - 2] : f.dir === 1 ? [f.x - 2, f.y - 4] : [f.x - 2, f.y];
-        return ox === bx && oy === by ? m | (1 << ((f.dir + 2) & 3)) : m;
-      }, 0);
-    const picks: [number, number, Piece][] = [];
-    for (let k = 0; k < path.length; k++) {
-      const also = facing(path[k][0] - 2, path[k][1] - 2);
-      const p = pick(req[k] | opt[k] | also) ?? pick(req[k] | also) ?? pick(req[k] | opt[k]) ?? (opt[k] ? pick(req[k]) : null);
-      if (!p) return false;
-      picks.push([path[k][0] - 2, path[k][1] - 2, p]);
-    }
-    for (const [ox, oy, p] of picks) {
-      this.mergeEdges(p, ox, oy);
-      for (let y = oy; y < oy + 4; y++) for (let x = ox; x < ox + 4; x++) this.grid[y * this.aw + x] = 2;
-      this.filled += p.w * p.h;
-      this.placedList.push({ p, x: ox, y: oy, flag: 2 });
-    }
-    return true;
-  }
-
-  // ---- the dead ends pruned (the engine) ----
-
-  private prune() {
-    if (!this.placedList.length) return;
-    const saved = [...this.placedList];
-    const grid = this.grid.slice();
-    const filled = this.filled;
-    for (let guard = 0; guard < 8192; guard++) {
-      const i = this.placedList.findIndex(({ p, flag }) => flag === 0 && p.d.length === 1 && (p.w === 4 || p.h === 4) && !p.total);
-      if (i < 0) return;
-      if (!this.pruneChain(i)) {
-        this.placedList = saved;
-        this.grid = grid;
-        this.filled = filled;
-        return;
-      }
-    }
-  }
-
-  private pruneChain(start: number): boolean {
-    let cur = start;
-    let door = 0;
-    for (let guard = 0; guard < 8192; guard++) {
-      const c = this.placedList[cur];
-      if (door >= c.p.d.length) return false;
-      const [lx, ly, ddir] = c.p.d[door];
-      const wx = c.x + lx;
-      const wy = c.y + ly;
-      this.remove(cur);
-      let found = -1;
-      let nd = 0;
-      for (let i = 0; i < this.placedList.length && found < 0; i++) {
-        const r = this.placedList[i];
-        const k = r.p.d.findIndex(([x, y]) => r.x + x === wx && r.y + y === wy);
-        if (k >= 0) (found = i), (nd = k);
-      }
-      if (found < 0) return false;
-      const n = this.placedList[found];
-      if (n.flag !== 0 || n.p.total) return this.stubCap(wx, wy, ddir);
-      if (n.p.d.length > 2) {
-        const reduced = n.p.d.filter((_, k) => k !== nd);
-        const variant = this.pool.find((p) => p.d.length === reduced.length && reduced.every(([x, y]) => p.d.some(([px, py]) => px === x && py === y)));
-        if (!variant) return this.stubCap(wx, wy, ddir);
-        if (!this.remove(found)) return false;
-        return this.tryPlace(variant, n.x, n.y, 0, 1, true);
-      }
-      cur = found;
-      door = nd === 0 ? 1 : 0;
-    }
-    return true;
-  }
-
-  private remove(i: number): boolean {
-    const r = this.placedList[i];
-    if (!r || r.x < 0 || r.y < 0 || r.x + r.p.w > this.aw || r.y + r.p.h > this.ah) return false;
-    for (let y = r.y; y < r.y + r.p.h; y++) for (let x = r.x; x < r.x + r.p.w; x++) this.grid[y * this.aw + x] = 0;
-    this.placedList.splice(i, 1);
-    return true;
-  }
-
-  private stubCap(wx: number, wy: number, ddir: number): boolean {
-    const caps = this.pool.filter((p) => p.w === 4 && p.h === 4 && p.d.length === 1 && p.d[0][2] === ddir);
-    if (!caps.length) return false;
-    const cap = caps[this.r15() % caps.length];
-    return this.tryPlace(cap, wx - cap.d[0][0], wy - cap.d[0][1], 0, 1, true);
-  }
+  return { job, rect, cave };
 }
