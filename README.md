@@ -52,7 +52,7 @@ is covered by automated tests that play it through headless. Expect bugs, mostly
 ```sh
 git clone https://github.com/przecze/diggles-everywhere
 cd diggles-everywhere
-# put the two installer files into installers/
+# put the two installer files into installers/ (on a Linux system: chmod a+r installers/*)
 docker compose up --build
 ```
 
@@ -75,6 +75,27 @@ need HTTPS (a reverse proxy with a certificate in front, named in `PUBLIC_HOST`)
 
 **An Android phone on a USB cable:** with USB debugging on, `adb reverse tcp:8080 tcp:8080` lets the phone's browser
 open http://localhost:8080 as if the server ran on it, installing and offline play included.
+
+## If the first start fails
+
+The first start says what stopped it, and the fix is usually one of these:
+
+- **"cannot look into installers/"**, or no installer found although the files are there: the container may not see
+  the folder. On Fedora, RHEL and other SELinux systems `compose.yml` labels it for the container (`ro,z`); keep that
+  if you edit the file. Docker Desktop sees only the folders shared in its settings (File sharing).
+- **The installer is on an NTFS, exFAT or network drive** (a dual boot's shared drive): such drives can't carry the
+  SELinux label, so the container sees nothing there and Docker may refuse the mount. Copy the two files into a folder
+  on a Linux file system: `installers/` here, or any other one named in `INSTALLERS`:
+  `INSTALLERS=~/Downloads/diggles docker compose up --build`.
+- **"cannot read installers/..."**: the game runs as an unprivileged user inside the container. Under rootless Docker
+  or Podman your files reach it as someone else's, so a file saved as `-rw-------` can't be read. `chmod a+r
+  installers/*` fixes it.
+- **"its ...-1.bin is missing"**: the `.bin` must be named as the `.exe` with `-1` added; a second download that a
+  browser named `... (1).exe` breaks the pair.
+- **"could not be unpacked"**: the lines under it are innoextract's own. A download cut short (compare the sizes with
+  GOG's) or a full disk (the game volume needs about 2 GB) are the usual causes.
+
+After a fix, `docker compose up --build` again: what was unpacked already is kept.
 
 ## Is it safe to run?
 

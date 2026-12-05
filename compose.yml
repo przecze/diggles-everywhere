@@ -21,7 +21,9 @@ services:
       # Other names this server is reached by (a domain, a machine name), comma-separated; localhost and addresses always work.
       PUBLIC_HOST: ${PUBLIC_HOST:-}
     volumes:
-      - ./installers:/installers:ro
+      # Your installer, read-only. "z" labels the folder for SELinux (Fedora, RHEL), so the container may read it; other
+      # systems ignore it. INSTALLERS points at another folder (README.md, "If the first start fails").
+      - ${INSTALLERS:-./installers}:/installers:ro,z
       - game:/game
       - state:/state
 volumes:

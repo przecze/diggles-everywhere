@@ -6,24 +6,52 @@
 # changed since, or the installers did, the conversion runs again (the unpacked files are kept).
 set -eu
 mkdir -p /game
-# English first (its name has no language in it), then the others: ls sorts them so.
-exes=$(ls /installers/setup_diggles*.exe /installers/setup_wiggles*.exe 2>/dev/null || true)
+# What goes wrong on the way in is said plainly, with what to do (each check below names its cause): the folder hidden
+# from the container (SELinux, a Windows drive), a file the container's user may not read (rootless Docker or Podman
+# with a file saved -rw-------), the game volume not writable.
+help=" See README.md, \"If the first start fails\"."
+if ! ls /installers >/dev/null 2>&1; then
+  echo "The container cannot look into installers/ ($(ls /installers 2>&1 | head -1 | sed 's/^ls: //'))." >&2
+  echo "On Fedora, RHEL or another SELinux system the folder needs its label (compose.yml's \"ro,z\" gives it);" >&2
+  echo "on an NTFS, exFAT or network drive copy the two files into a folder on a Linux file system and point INSTALLERS at it.$help" >&2
+  exit 1
+fi
+# English first (its name has no language in it), then the others: ls sorts them so. (Any case: a copy from Windows may
+# have renamed them.)
+exes=$(find /installers -maxdepth 1 \( -iname 'setup_diggles*.exe' -o -iname 'setup_wiggles*.exe' \) 2>/dev/null | sort)
 made=$( (cat /app/tools/import/*.py /app/tools/import/*.json /app/re/tools/* 2>/dev/null; echo "$exes") | sha256sum | cut -c1-16)
 if [ -d /game/assets ] && [ "$(cat /game/assets.from 2>/dev/null || echo none)" = "$made" ]; then
   echo "Game files ready."
   exit 0
 fi
+nl='
+'
+IFS=$nl
+for f in $(find /installers -maxdepth 1 -type f \( -iname 'setup_*.exe' -o -iname 'setup_*.bin' \) 2>/dev/null); do
+  [ -r "$f" ] && head -c 1 "$f" >/dev/null 2>&1 && continue
+  echo "The container cannot read installers/$(basename "$f") ($(ls -ln "$f" | awk '{print $1", owner " $3}') as the container sees it; it reads as uid $(id -u))." >&2
+  echo "Make the installer readable to everyone: chmod a+r installers/*  (under rootless Docker or Podman, a file" >&2
+  echo "saved as -rw------- is hidden from the container's unprivileged user).$help" >&2
+  exit 1
+done
+unset IFS
+if ! { [ -w /game ] && touch /game/.writable 2>/dev/null; }; then
+  echo "The container cannot write its game volume /game (owner uid $(stat -c %u /game), it runs as uid $(id -u)): remove the game volume (docker compose down, then docker volume rm on the one \"docker volume ls\" lists as ..._game; your saved games are in the other one) and start again.$help" >&2
+  exit 1
+fi
+rm -f /game/.writable
 if [ -z "$exes" ]; then
   if [ -d /game/unpacked/data ]; then exes=""; else
     echo "No installer in installers/: put setup_diggles_the_myth_of_fenris_....exe and its -1.bin there." >&2
+    seen=$(ls -A /installers | grep -v '^README.txt$' | head -5)
+    [ -z "$seen" ] || echo "(It has: $(echo "$seen" | tr '\n' ' '))" >&2
+    echo "Docker Desktop shares only some folders; on Fedora or another SELinux system keep compose.yml's \"ro,z\".$help" >&2
     exit 1
   fi
 fi
 # Each installer unpacked once, into a folder named after it.
 dirs=""
 # (One name a line: a browser's second download is named "... (1).exe".)
-nl='
-'
 IFS=$nl
 for exe in $exes; do
   name=$(basename "$exe" .exe)
@@ -31,13 +59,21 @@ for exe in $exes; do
   # (The first installer of an older version of this setup was unpacked into /game/unpacked.)
   [ -d "$dir/data" ] || [ ! -d /game/unpacked/data ] || [ -n "$dirs" ] || { mv /game/unpacked "$dir"; }
   if [ ! -d "$dir/data" ]; then
-    if [ -z "$(ls "/installers/$name"-*.bin 2>/dev/null)" ]; then
-      echo "$(basename "$exe"): its $name-1.bin is missing in installers/, skipped." >&2
+    if [ -z "$(find /installers -maxdepth 1 -name "$name-*.bin" 2>/dev/null)" ]; then
+      other=$(find /installers -maxdepth 1 -iname "$name-*.bin" | head -1)
+      if [ -n "$other" ]; then
+        echo "$(basename "$exe"): its -1.bin is there as $(basename "$other"); innoextract needs the name to match the .exe's exactly ($name-1.bin), skipped.$help" >&2
+      else
+        echo "$(basename "$exe"): its $name-1.bin is missing in installers/ (a browser's second download is named \"... (1)\": both names must match), skipped.$help" >&2
+      fi
       continue
     fi
     echo "Unpacking $(basename "$exe") (a minute)..."
-    if ! (rm -rf "$dir.part" && innoextract --silent --progress=0 -d "$dir.part" "$exe"); then
-      echo "$(basename "$exe") could not be unpacked (a partly downloaded file?), skipped." >&2
+    # (innoextract's own words are kept and shown when it fails: they name the cause.)
+    if ! (rm -rf "$dir.part" && innoextract --quiet --progress=0 -d "$dir.part" "$exe" >/tmp/innoextract.log 2>&1); then
+      echo "$(basename "$exe") could not be unpacked, skipped. innoextract said:" >&2
+      tail -5 /tmp/innoextract.log | sed 's/^/  /' >&2
+      echo "  (Compare the files' sizes with GOG's; a download cut short or a full disk ($(df -h /game | awk 'NR==2 {print $4}') free in the game volume, it needs 2 GB) end so.)$help" >&2
       rm -rf "$dir.part"
       continue
     fi
@@ -48,7 +84,7 @@ for exe in $exes; do
 done
 [ -n "$dirs" ] || { [ -d /game/unpacked/data ] && dirs=/game/unpacked; }
 if [ -z "$dirs" ]; then
-  echo "No installer could be unpacked: put setup_diggles_the_myth_of_fenris_....exe and its -1.bin into installers/." >&2
+  echo "No installer could be unpacked: put setup_diggles_the_myth_of_fenris_....exe and its -1.bin into installers/ (the lines above say why each was skipped).$help" >&2
   exit 1
 fi
 dirs=$(echo "$dirs" | sed '/^$/d')
