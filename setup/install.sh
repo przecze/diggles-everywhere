@@ -19,7 +19,13 @@ fi
 # English first (its name has no language in it), then the others: ls sorts them so. (Any case: a copy from Windows may
 # have renamed them.)
 exes=$(find /installers -maxdepth 1 \( -iname 'setup_diggles*.exe' -o -iname 'setup_wiggles*.exe' \) 2>/dev/null | sort)
-made=$( (cat /app/tools/import/*.py /app/tools/import/*.json /app/re/tools/* 2>/dev/null; echo "$exes") | sha256sum | cut -c1-16)
+# Or an installed game instead of an installer: a folder with its data/ (installed under Wine, copied from Windows, with
+# mods in it) is converted as it is, nothing unpacked; converted again when a file in it changes.
+installed=""
+if [ -z "$exes" ] && [ -n "$(find /installers -maxdepth 1 -type d -iname data)" ]; then
+  installed=$(cd /installers && find . -ipath './data/*' -type f -printf '%P %s %T@\n' | sort | sha256sum)
+fi
+made=$( (cat /app/tools/import/*.py /app/tools/import/*.json /app/re/tools/* 2>/dev/null; echo "$exes"; [ -z "$installed" ] || echo "$installed") | sha256sum | cut -c1-16)
 if [ -d /game/assets ] && [ "$(cat /game/assets.from 2>/dev/null || echo none)" = "$made" ]; then
   echo "Game files ready."
   exit 0
@@ -40,7 +46,7 @@ if ! { [ -w /game ] && touch /game/.writable 2>/dev/null; }; then
   exit 1
 fi
 rm -f /game/.writable
-if [ -z "$exes" ]; then
+if [ -z "$exes" ] && [ -z "$installed" ]; then
   if [ -d /game/unpacked/data ]; then exes=""; else
     echo "No installer in installers/: put setup_diggles_the_myth_of_fenris_....exe and its -1.bin there." >&2
     seen=$(ls -A /installers | grep -v '^README.txt$' | head -5)
@@ -49,8 +55,16 @@ if [ -z "$exes" ]; then
     exit 1
   fi
 fi
+# innoextract keeps every copy of a deduplicated file open at once: Diggles' installers hold over a thousand identical
+# empty .ent files, past the 1024 open files many systems give a container (Docker 25 and later, Podman), where it
+# fails on one of them ("Could not open output file .../splt_unq_kris_lorelei_003_tAB.ent"). Raised to what is allowed.
+ulimit -n "$(ulimit -Hn)" 2>/dev/null || true
+if [ "$(ulimit -n)" != unlimited ] && [ "$(ulimit -n)" -lt 4096 ]; then
+  echo "Only $(ulimit -n) open files allowed here; unpacking needs about 1100: add  ulimits: {nofile: 8192}  to compose.yml's game service.$help" >&2
+fi
 # Each installer unpacked once, into a folder named after it.
 dirs=""
+[ -z "$installed" ] || { echo "Using the installed game in installers/ (nothing to unpack)."; dirs=/installers; }
 # (One name a line: a browser's second download is named "... (1).exe".)
 IFS=$nl
 for exe in $exes; do

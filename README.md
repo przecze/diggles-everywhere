@@ -44,7 +44,7 @@ is covered by automated tests that play it through headless. Expect bugs, mostly
 
 | | What | Where to get it |
 | --- | --- | --- |
-| **Required** | Diggles: The Myth of Fenris | GOG's offline installer in English, German, Polish or Russian: `setup_diggles_the_myth_of_fenris_….exe` and the `-1.bin` file beside it. Several languages' installers may go in together |
+| **Required** | Diggles: The Myth of Fenris | GOG's offline installer in English, German, Polish or Russian: `setup_diggles_the_myth_of_fenris_….exe` and the `-1.bin` file beside it. Several languages' installers may go in together (GOG's patches aren't needed). Or a folder of the installed game, see "If the first start fails" |
 | **Required** | Docker | Docker Desktop, or Docker Engine with the compose plugin |
 
 ## Run it
@@ -92,8 +92,17 @@ The first start says what stopped it, and the fix is usually one of these:
   installers/*` fixes it.
 - **"its ...-1.bin is missing"**: the `.bin` must be named as the `.exe` with `-1` added; a second download that a
   browser named `... (1).exe` breaks the pair.
+- **"Could not open output file .../splt_unq_kris_lorelei_003_tAB.ent"**: the installer holds over a thousand identical
+  empty files, which innoextract writes all at once, past the 1024 open files some systems give a container. The first
+  start raises that limit itself; if it says it can't, add `ulimits: {nofile: 8192}` to the `game` service in
+  `compose.yml`.
 - **"could not be unpacked"**: the lines under it are innoextract's own. A download cut short (compare the sizes with
   GOG's) or a full disk (the game volume needs about 2 GB) are the usual causes.
+
+**An installed game instead of the installer:** point `INSTALLERS` at the game's folder (the one with `data/` in it:
+installed under Wine, copied from Windows, or with mods in it), and it is converted as it is, without unpacking:
+`INSTALLERS="$HOME/Games/Diggles" docker compose up --build`. It is converted again when a file in it changes. Mods that
+replace the game's files are converted with them; a change to the game's program itself (Diggles.exe) can't be.
 
 After a fix, `docker compose up --build` again: what was unpacked already is kept.
 
